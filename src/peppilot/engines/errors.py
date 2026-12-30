@@ -13,6 +13,8 @@ ToolErrorType = Literal[
     "unavailable",
     "invalid_input",
     "internal",
+    "execution_error",
+    "invalid_response",
 ]
 
 
