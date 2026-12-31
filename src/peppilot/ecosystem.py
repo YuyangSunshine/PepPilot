@@ -195,6 +195,12 @@ def run_mcts_macrocycle_optimization(
     seed: int = 42,
     rollout_mode: str = "heuristic",
     selection_policy: str = "ucb1",
+    optimization_mode: str = "scalar",
+    pareto_selection_policy: str = "ehvi",
+    permeability_mode: str = "chameleonic_3d",
+    reference_point: list[float] | tuple[float, ...] | None = None,
+    ehvi_weight: float = 0.65,
+    objective_evaluators: Any = None,
     exploration_c: float = 1.2,
     branch_factor: int = 5,
     batch_size: int = 1,
@@ -214,10 +220,11 @@ def run_mcts_macrocycle_optimization(
     max_mw: float | None = None,
     max_abs_charge: int | None = None,
 ) -> dict[str, Any]:
-    """Multi-step Monte Carlo Tree Search (PUCT/UCB1) over combinatorial macrocycle & bicycle edits.
+    """Multi-step Monte Carlo Tree Search (PUCT/UCB1 or Multi-Objective Pareto-EHVI) over macrocycle edits.
 
-    Supports pluggable rollout modes (`heuristic`, `rdkit_3d`, `pocket_docking`, `cpmp`,
-    `gp_surrogate`, `hybrid`) and batched parallel child evaluation with virtual loss.
+    Supports pluggable scalar rollout modes (`heuristic`, `rdkit_3d`, `chameleonic_3d`, `pocket_docking`,
+    `cpmp`, `gp_surrogate`, `hybrid`), true Multi-Objective Pareto-Hypervolume / EHVI optimization
+    (`optimization_mode="pareto_ehvi"`), and deterministic batched parallel child evaluation.
     """
     from .design.mcts_physics import run_physics_mcts_macrocycle_optimization
 
@@ -231,6 +238,12 @@ def run_mcts_macrocycle_optimization(
         seed=seed,
         rollout_mode=rollout_mode,
         selection_policy=selection_policy,
+        optimization_mode=optimization_mode,
+        pareto_selection_policy=pareto_selection_policy,
+        permeability_mode=permeability_mode,
+        reference_point=reference_point,
+        ehvi_weight=ehvi_weight,
+        objective_evaluators=objective_evaluators,
         exploration_c=exploration_c,
         branch_factor=branch_factor,
         batch_size=batch_size,

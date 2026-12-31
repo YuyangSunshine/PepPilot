@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Heavy-CLI entrypoint for Physics-Rollout MCTS Macrocycle & Bicycle Optimizer (Bounty #2)."""
+"""Heavy-CLI entrypoint for Physics-Rollout & Pareto-EHVI MCTS Macrocycle Optimizer (Track #2)."""
 from __future__ import annotations
 
 import argparse
@@ -12,6 +12,9 @@ if ROOT.is_dir() and str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from peppilot.design.mcts_physics import (
+    SUPPORTED_OPTIMIZATION_MODES,
+    SUPPORTED_PARETO_SELECTION_POLICIES,
+    SUPPORTED_PERMEABILITY_MODES,
     SUPPORTED_ROLLOUT_MODES,
     SUPPORTED_SELECTION_POLICIES,
 )
@@ -19,7 +22,7 @@ from peppilot.ecosystem import run_mcts_macrocycle_optimization
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Physics-Rollout MCTS Macrocycle & Bicycle Optimizer")
+    ap = argparse.ArgumentParser(description="Physics-Rollout & Pareto-EHVI MCTS Macrocycle Optimizer")
     ap.add_argument("--describe", action="store_true")
     ap.add_argument("--input", default=None)
     args = ap.parse_args()
@@ -31,6 +34,9 @@ def main() -> None:
                     "version": "2.0.0",
                     "rollout_modes": list(SUPPORTED_ROLLOUT_MODES),
                     "selection_policies": list(SUPPORTED_SELECTION_POLICIES),
+                    "optimization_modes": list(SUPPORTED_OPTIMIZATION_MODES),
+                    "pareto_selection_policies": list(SUPPORTED_PARETO_SELECTION_POLICIES),
+                    "permeability_modes": list(SUPPORTED_PERMEABILITY_MODES),
                     "inputs": [
                         "notation",
                         "max_depth",
@@ -38,6 +44,11 @@ def main() -> None:
                         "top_k",
                         "rollout_mode",
                         "selection_policy",
+                        "optimization_mode",
+                        "pareto_selection_policy",
+                        "permeability_mode",
+                        "reference_point",
+                        "ehvi_weight",
                         "batch_size",
                         "max_workers",
                         "num_conformers",
@@ -66,6 +77,11 @@ def main() -> None:
         seed=int(payload.get("seed", 42)),
         rollout_mode=str(payload.get("rollout_mode", "heuristic")),
         selection_policy=str(payload.get("selection_policy", "ucb1")),
+        optimization_mode=str(payload.get("optimization_mode", "scalar")),
+        pareto_selection_policy=str(payload.get("pareto_selection_policy", "ehvi")),
+        permeability_mode=str(payload.get("permeability_mode", "chameleonic_3d")),
+        reference_point=payload.get("reference_point"),
+        ehvi_weight=float(payload.get("ehvi_weight", 0.65)),
         exploration_c=float(payload.get("exploration_c", 1.2)),
         batch_size=int(payload.get("batch_size", 1)),
         max_workers=int(payload.get("max_workers", 1)),
