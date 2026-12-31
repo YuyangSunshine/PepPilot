@@ -140,6 +140,28 @@ QM_RESP_BUNDLE_MODELS: dict[str, dict[str, Any]] = {
         "description": "Ace-Sar-NMe capped model for peptoid tertiary-amide cis/trans omega torsion.",
         "conformer_seed_dihedrals_deg": [180.0, 0.0, 90.0],
     },
+    "LACTAM_BRIDGE": {
+        "bundle_id": "LACTAM_BRIDGE",
+        "model_name": "N-ethylpropionamide",
+        "smiles": "CCC(=O)NCC",
+        "formal_charge": 0,
+        "multiplicity": 1,
+        "torsion_name": "lactam_amide_c_c_n_c",
+        "torsion_smarts": "[CH2]-[CX3](=[OX1])-[NX3]-[CH2]",
+        "description": "Capped CH2-C(=O)-NH-CH2 lactam amide bridge model for head/tail/sidechain macrolactams.",
+        "conformer_seed_dihedrals_deg": [180.0, 0.0, 90.0],
+    },
+    "CUAAC_TRIAZOLE": {
+        "bundle_id": "CUAAC_TRIAZOLE",
+        "model_name": "1,4-diethyl-1H-1,2,3-triazole",
+        "smiles": "CCn1nnc(CC)c1",
+        "formal_charge": 0,
+        "multiplicity": 1,
+        "torsion_name": "triazole_n1_tether_c_c_n_n",
+        "torsion_smarts": "[CH3]-[CH2]-[n]1:[n]:[n]:[c]:[c]:1",
+        "description": "Capped 1,4-disubstituted 1,2,3-triazole CuAAC click bridge model.",
+        "conformer_seed_dihedrals_deg": [90.0, 180.0, 0.0],
+    },
 }
 
 

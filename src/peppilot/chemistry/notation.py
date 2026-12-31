@@ -54,12 +54,44 @@ CANONICAL_AA: dict[str, dict[str, Any]] = {
 NNAA_MONOMERS: dict[str, dict[str, Any]] = {
     "Aib": {"base": "A", "three": "AIB", "ca": "C(C)(C)", "stereo": "achiral", "n_methyl": False, "charge_ph7": 0, "desc": "2-aminoisobutyric acid (helix stapling)"},
     "Nle": {"base": "L", "three": "NLE", "ca": "[C@@H](CCCC)", "stereo": "L", "n_methyl": False, "charge_ph7": 0, "desc": "L-Norleucine (oxidation-resistant Met bioisostere)"},
-    "Orn": {"base": "K", "three": "ORN", "ca": "[C@@H](CCC[NH3+])", "stereo": "L", "n_methyl": False, "charge_ph7": 1, "pka": 10.76, "ionizable": "base", "desc": "L-Ornithine"},
-    "Dab": {"base": "K", "three": "DAB", "ca": "[C@@H](CC[NH3+])", "stereo": "L", "n_methyl": False, "charge_ph7": 1, "pka": 9.70, "ionizable": "base", "desc": "L-2,4-diaminobutyric acid"},
+    "Orn": {"base": "K", "three": "ORN", "ca": "[C@@H](CCC[NH3+])", "ca_neutral": "[C@@H](CCCN)", "ca_lactam": "[C@@H](CCCN{tag})", "lactam_role": "amine", "lactam_atom": "NE", "stereo": "L", "n_methyl": False, "charge_ph7": 1, "pka": 10.76, "ionizable": "base", "desc": "L-Ornithine"},
+    "Dab": {"base": "K", "three": "DAB", "ca": "[C@@H](CC[NH3+])", "ca_neutral": "[C@@H](CCN)", "ca_lactam": "[C@@H](CCN{tag})", "lactam_role": "amine", "lactam_atom": "ND", "stereo": "L", "n_methyl": False, "charge_ph7": 1, "pka": 9.70, "ionizable": "base", "desc": "L-2,4-diaminobutyric acid"},
+    "Dap": {"base": "K", "three": "DAP", "ca": "[C@@H](C[NH3+])", "ca_neutral": "[C@@H](CN)", "ca_lactam": "[C@@H](CN{tag})", "lactam_role": "amine", "lactam_atom": "NG", "stereo": "L", "n_methyl": False, "charge_ph7": 1, "pka": 9.57, "ionizable": "base", "desc": "L-2,3-diaminopropionic acid"},
     "Hyp": {"base": "P", "three": "HYP", "ca": "hyp_l", "stereo": "L", "n_methyl": False, "charge_ph7": 0, "is_pro": True, "desc": "(2S,4R)-4-hydroxy-L-proline"},
     "Cha": {"base": "F", "three": "CHA", "ca": "[C@@H](CC1CCCCC1)", "stereo": "L", "n_methyl": False, "charge_ph7": 0, "desc": "3-cyclohexyl-L-alanine"},
     "Nal": {"base": "W", "three": "NAL", "ca": "[C@@H](Cc1ccc2ccccc2c1)", "stereo": "L", "n_methyl": False, "charge_ph7": 0, "desc": "3-(2-naphthyl)-L-alanine"},
     "hSer": {"base": "S", "three": "HSE", "ca": "[C@@H](CCO)", "stereo": "L", "n_methyl": False, "charge_ph7": 0, "desc": "L-homoserine"},
+    # CuAAC 1,4-triazole click-chemistry azide and alkyne monomers
+    "AzAla": {
+        "base": "A", "three": "AZA", "ca": "[C@@H](CN=[N+]=[N-])", "stereo": "L", "n_methyl": False, "charge_ph7": 0,
+        "click_role": "azide", "click_tether_carbons": 1, "click_prefix": "[C@@H](C",
+        "desc": "(S)-3-azidoalanine (beta-azido-L-alanine for CuAAC 1,4-triazole bridges)",
+    },
+    "Aha": {
+        "base": "M", "three": "AHA", "ca": "[C@@H](CCN=[N+]=[N-])", "stereo": "L", "n_methyl": False, "charge_ph7": 0,
+        "click_role": "azide", "click_tether_carbons": 2, "click_prefix": "[C@@H](CC",
+        "desc": "L-azidohomoalanine ((S)-2-amino-4-azidobutanoic acid for CuAAC 1,4-triazole bridges)",
+    },
+    "AzOrn": {
+        "base": "K", "three": "AZO", "ca": "[C@@H](CCCN=[N+]=[N-])", "stereo": "L", "n_methyl": False, "charge_ph7": 0,
+        "click_role": "azide", "click_tether_carbons": 3, "click_prefix": "[C@@H](CCC",
+        "desc": "(S)-5-azidonorvaline (L-azidoornithine for CuAAC 1,4-triazole bridges)",
+    },
+    "AzLys": {
+        "base": "K", "three": "AZK", "ca": "[C@@H](CCCCN=[N+]=[N-])", "stereo": "L", "n_methyl": False, "charge_ph7": 0,
+        "click_role": "azide", "click_tether_carbons": 4, "click_prefix": "[C@@H](CCCC",
+        "desc": "N6-azido-L-lysine (6-azido-L-norleucine for CuAAC 1,4-triazole bridges)",
+    },
+    "Pra": {
+        "base": "A", "three": "PRA", "ca": "[C@@H](CC#C)", "stereo": "L", "n_methyl": False, "charge_ph7": 0,
+        "click_role": "alkyne", "click_tether_carbons": 1, "click_prefix": "[C@@H](C",
+        "desc": "L-propargylglycine ((S)-2-amino-4-pentynoic acid for CuAAC 1,4-triazole bridges)",
+    },
+    "Hpg": {
+        "base": "M", "three": "HPG", "ca": "[C@@H](CCC#C)", "stereo": "L", "n_methyl": False, "charge_ph7": 0,
+        "click_role": "alkyne", "click_tether_carbons": 2, "click_prefix": "[C@@H](CC",
+        "desc": "L-homopropargylglycine ((S)-2-amino-5-hexynoic acid for CuAAC 1,4-triazole bridges)",
+    },
     # All-hydrocarbon ring-closing metathesis (RCM) stapling olefin monomers
     "S5": {
         "base": "A", "three": "S5A", "ca": "[C@@](C)(CCCC=C)", "stereo": "L", "n_methyl": False, "charge_ph7": 0,
@@ -81,7 +113,7 @@ NNAA_MONOMERS: dict[str, dict[str, Any]] = {
         "staple_olefin": True, "alkenyl_carbons": 8, "rcm_prefix": "[C@@](C)(CCCCCC",
         "desc": "(S)-2-(7'-octenyl)alanine (i,i+7 hydrocarbon RCM staple)",
     },
-    # Beta-amino acid backbone monomers
+    # Beta-amino acid backbone monomers (L-homologated 3D spatial series; CIP notes reflect priority reversals for Val/Asp/Ser)
     "bAla": {
         "base": "G", "three": "BAL", "ca": "CC", "stereo": "achiral", "n_methyl": False, "charge_ph7": 0,
         "backbone_class": "beta", "desc": "beta-Alanine (3-aminopropanoic acid)",
@@ -90,17 +122,54 @@ NNAA_MONOMERS: dict[str, dict[str, Any]] = {
         "base": "A", "three": "B3A", "ca": "[C@@H](C)C", "stereo": "L", "n_methyl": False, "charge_ph7": 0,
         "backbone_class": "beta", "desc": "(S)-beta3-Homoalanine",
     },
+    "b3hVal": {
+        "base": "V", "three": "B3V", "ca": "[C@@H](C(C)C)C", "stereo": "L", "n_methyl": False, "charge_ph7": 0,
+        "backbone_class": "beta", "desc": "(R)-beta3-Homovaline (L-Val homologated configuration)",
+    },
+    "b3hLeu": {
+        "base": "L", "three": "B3L", "ca": "[C@@H](CC(C)C)C", "stereo": "L", "n_methyl": False, "charge_ph7": 0,
+        "backbone_class": "beta", "desc": "(S)-beta3-Homoleucine",
+    },
     "b3hPhe": {
         "base": "F", "three": "B3F", "ca": "[C@@H](Cc1ccccc1)C", "stereo": "L", "n_methyl": False, "charge_ph7": 0,
         "backbone_class": "beta", "desc": "(S)-beta3-Homophenylalanine",
     },
     "b3hLys": {
-        "base": "K", "three": "B3K", "ca": "[C@@H](CCCC[NH3+])C", "stereo": "L", "n_methyl": False, "charge_ph7": 1,
+        "base": "K", "three": "B3K", "ca": "[C@@H](CCCC[NH3+])C", "ca_neutral": "[C@@H](CCCCN)C",
+        "ca_lactam": "[C@@H](CCCCN{tag})C", "lactam_role": "amine", "lactam_atom": "NZ",
+        "stereo": "L", "n_methyl": False, "charge_ph7": 1,
         "pka": 10.53, "ionizable": "base", "backbone_class": "beta", "desc": "(S)-beta3-Homolysine",
     },
     "b3hGlu": {
-        "base": "E", "three": "B3E", "ca": "[C@@H](CCC(=O)[O-])C", "stereo": "L", "n_methyl": False, "charge_ph7": -1,
+        "base": "E", "three": "B3E", "ca": "[C@@H](CCC(=O)[O-])C", "ca_neutral": "[C@@H](CCC(=O)O)C",
+        "ca_lactam": "[C@@H](CCC{tag}(=O))C", "lactam_role": "acid", "lactam_atom": "CD",
+        "stereo": "L", "n_methyl": False, "charge_ph7": -1,
         "pka": 4.25, "ionizable": "acid", "backbone_class": "beta", "desc": "(S)-beta3-Homoglutamic acid",
+    },
+    "b3hAsp": {
+        "base": "D", "three": "B3D", "ca": "[C@@H](CC(=O)[O-])C", "ca_neutral": "[C@@H](CC(=O)O)C",
+        "ca_lactam": "[C@@H](CC{tag}(=O))C", "lactam_role": "acid", "lactam_atom": "CG",
+        "stereo": "L", "n_methyl": False, "charge_ph7": -1,
+        "pka": 3.65, "ionizable": "acid", "backbone_class": "beta",
+        "desc": "(R)-beta3-Homoaspartic acid (L-Asp homologated configuration)",
+    },
+    "b3hSer": {
+        "base": "S", "three": "B3S", "ca": "[C@@H](CO)C", "stereo": "L", "n_methyl": False, "charge_ph7": 0,
+        "backbone_class": "beta", "desc": "(R)-beta3-Homoserine (L-Ser homologated configuration)",
+    },
+    "b3hTyr": {
+        "base": "Y", "three": "B3Y", "ca": "[C@@H](Cc1ccc([O-])cc1)C", "ca_neutral": "[C@@H](Cc1ccc(O)cc1)C",
+        "stereo": "L", "n_methyl": False, "charge_ph7": 0, "pka": 10.07, "ionizable": "acid",
+        "backbone_class": "beta", "desc": "(S)-beta3-Homotyrosine",
+    },
+    "b3hTrp": {
+        "base": "W", "three": "B3W", "ca": "[C@@H](Cc1c[nH]c2ccccc12)C", "stereo": "L", "n_methyl": False, "charge_ph7": 0,
+        "backbone_class": "beta", "desc": "(S)-beta3-Homotryptophan",
+    },
+    "b3hArg": {
+        "base": "R", "three": "B3R", "ca": "[C@@H](CCCNC(=[NH2+])N)C", "ca_neutral": "[C@@H](CCCNC(=N)N)C",
+        "stereo": "L", "n_methyl": False, "charge_ph7": 1, "pka": 12.48, "ionizable": "base",
+        "backbone_class": "beta", "desc": "(S)-beta3-Homoarginine",
     },
     # Peptoid (N-substituted glycine) monomers
     "Sar": {
@@ -129,6 +198,45 @@ NNAA_MONOMERS: dict[str, dict[str, Any]] = {
         "base": "F", "three": "NSP", "ca": "C", "n_substituent": "[C@@H](C)c1ccccc1", "stereo": "L", "n_methyl": False, "charge_ph7": 0,
         "backbone_class": "peptoid", "is_peptoid": True, "desc": "N-((S)-1-phenylethyl)glycine (chiral helix-inducing peptoid)",
     },
+    "Nbu": {
+        "base": "L", "three": "NPB", "ca": "C", "n_substituent": "CCCC", "stereo": "achiral", "n_methyl": False, "charge_ph7": 0,
+        "backbone_class": "peptoid", "is_peptoid": True, "desc": "N-butylglycine (aliphatic hydrophobic peptoid)",
+    },
+    "Nval": {
+        "base": "V", "three": "NPV", "ca": "C", "n_substituent": "C(C)C", "stereo": "achiral", "n_methyl": False, "charge_ph7": 0,
+        "backbone_class": "peptoid", "is_peptoid": True, "desc": "N-isopropylglycine (alpha-branched Val peptoid)",
+    },
+    "Nmoe": {
+        "base": "S", "three": "NPM", "ca": "C", "n_substituent": "CCOC", "stereo": "achiral", "n_methyl": False, "charge_ph7": 0,
+        "backbone_class": "peptoid", "is_peptoid": True, "desc": "N-(2-methoxyethyl)glycine (polar neutral solubilizing peptoid)",
+    },
+    "Nrpe": {
+        "base": "F", "three": "NRP", "ca": "C", "n_substituent": "[C@H](C)c1ccccc1", "stereo": "D", "n_methyl": False, "charge_ph7": 0,
+        "backbone_class": "peptoid", "is_peptoid": True, "desc": "N-((R)-1-phenylethyl)glycine (chiral left-handed helix peptoid)",
+    },
+    "Ntyr": {
+        "base": "Y", "three": "NPY", "ca": "C", "n_substituent": "Cc1ccc([O-])cc1", "n_substituent_neutral": "Cc1ccc(O)cc1",
+        "stereo": "achiral", "n_methyl": False, "charge_ph7": 0, "pka": 10.07, "ionizable": "acid",
+        "backbone_class": "peptoid", "is_peptoid": True, "desc": "N-(4-hydroxybenzyl)glycine (Tyr peptoid)",
+    },
+    "Nasp": {
+        "base": "D", "three": "NPD", "ca": "C", "n_substituent": "CC(=O)[O-]", "n_substituent_neutral": "CC(=O)O",
+        "stereo": "achiral", "n_methyl": False, "charge_ph7": -1, "pka": 3.65, "ionizable": "acid",
+        "backbone_class": "peptoid", "is_peptoid": True, "desc": "N-(carboxymethyl)glycine (Asp peptoid)",
+    },
+    "Ntrp": {
+        "base": "W", "three": "NPW", "ca": "C", "n_substituent": "CCc1c[nH]c2ccccc12", "stereo": "achiral", "n_methyl": False, "charge_ph7": 0,
+        "backbone_class": "peptoid", "is_peptoid": True, "desc": "N-(2-(1H-indol-3-yl)ethyl)glycine (tryptamine Trp peptoid)",
+    },
+    "Narg": {
+        "base": "R", "three": "NPR", "ca": "C", "n_substituent": "CCCNC(=[NH2+])N", "n_substituent_neutral": "CCCNC(=N)N",
+        "stereo": "achiral", "n_methyl": False, "charge_ph7": 1, "pka": 12.48, "ionizable": "base",
+        "backbone_class": "peptoid", "is_peptoid": True, "desc": "N-(3-guanidinopropyl)glycine (cell-penetrating Arg peptoid)",
+    },
+    "Ncha": {
+        "base": "F", "three": "NPC", "ca": "C", "n_substituent": "CC1CCCCC1", "stereo": "achiral", "n_methyl": False, "charge_ph7": 0,
+        "backbone_class": "peptoid", "is_peptoid": True, "desc": "N-(cyclohexylmethyl)glycine (lipophilic Cha peptoid)",
+    },
 }
 
 STAPLE_OLEFIN_MONOMERS: frozenset[str] = frozenset(
@@ -139,6 +247,18 @@ BETA_AA_MONOMERS: frozenset[str] = frozenset(
 )
 PEPTOID_MONOMERS: frozenset[str] = frozenset(
     code for code, meta in NNAA_MONOMERS.items() if meta.get("is_peptoid")
+)
+CLICK_AZIDE_MONOMERS: frozenset[str] = frozenset(
+    code for code, meta in NNAA_MONOMERS.items() if meta.get("click_role") == "azide"
+)
+CLICK_ALKYNE_MONOMERS: frozenset[str] = frozenset(
+    code for code, meta in NNAA_MONOMERS.items() if meta.get("click_role") == "alkyne"
+)
+LACTAM_AMINE_MONOMERS: frozenset[str] = frozenset(
+    {"K", *(code for code, meta in NNAA_MONOMERS.items() if meta.get("lactam_role") == "amine")}
+)
+LACTAM_ACID_MONOMERS: frozenset[str] = frozenset(
+    {"D", "E", *(code for code, meta in NNAA_MONOMERS.items() if meta.get("lactam_role") == "acid")}
 )
 
 CROSSLINK_COMPONENTS: dict[str, dict[str, Any]] = {
@@ -277,7 +397,34 @@ class CompiledPeptide:
         }
 
 
-_ANCHOR_RE = re.compile(r"\((\d+),(\d+)\)")
+_ANCHOR_RE = re.compile(r"\((\d+),(\d+)(?:,([A-Za-z]+))?\)")
+
+
+def _lactam_role(m: MonomerToken) -> tuple[str | None, str | None]:
+    """Return (role, atom_name) for sidechain lactam-capable monomers."""
+    if m.nnaa_code is not None:
+        meta = NNAA_MONOMERS[m.nnaa_code]
+        return meta.get("lactam_role"), meta.get("lactam_atom")
+    if m.base_aa == "K":
+        return "amine", "NZ"
+    if m.base_aa == "D":
+        return "acid", "CG"
+    if m.base_aa == "E":
+        return "acid", "CD"
+    return None, None
+
+
+def _add_monomer_anchor(monomers: list[MonomerToken], pos: int, gid: int, rpt: int) -> None:
+    old = monomers[pos - 1]
+    monomers[pos - 1] = MonomerToken(
+        index=old.index,
+        raw=old.raw,
+        base_aa=old.base_aa,
+        stereo=old.stereo,
+        n_methyl=old.n_methyl,
+        nnaa_code=old.nnaa_code,
+        anchors=old.anchors + ((gid, rpt),),
+    )
 
 
 def _canonical_digest(payload: dict[str, Any]) -> str:
@@ -365,7 +512,7 @@ def parse_notation(
         raise ValueError("Empty peptide notation.")
     if text.startswith("PEPTIDE1{") or "$$$" in text:
         return compile_helm(text, pH=pH, verify_rdkit=verify_rdkit, experimental_conditions=experimental_conditions)
-    if "-" not in text and not text.lower().startswith("cyclo(") and re.fullmatch(r"[ACDEFGHIKLMNPQRSTVWY]{2,120}(@[A-Za-z0-9_]+\([\d,\s]+\))?", text):
+    if "-" not in text and not text.lower().startswith("cyclo(") and re.fullmatch(r"[ACDEFGHIKLMNPQRSTVWY]{2,120}(@[A-Za-z0-9_]+\([A-Za-z0-9,\s]+\))?", text):
         if "@" in text:
             seq_p, link_p = text.split("@", 1)
             text = "-".join(list(seq_p)) + "@" + link_p
@@ -384,16 +531,18 @@ def compile_biln(
     """Compile extended BILN string into a deterministic chemical specification and RDKit topology."""
     raw = biln.strip()
     head_to_tail = False
-    shorthand_linker: tuple[str, list[int]] | None = None
+    shorthand_linker: tuple[str, list[str]] | None = None
 
     if "@" in raw:
         seq_part, linker_part = raw.rsplit("@", 1)
-        m = re.fullmatch(r"([A-Za-z0-9_]+)\(([\d,\s]+)\)", linker_part.strip())
+        m = re.fullmatch(r"([A-Za-z0-9_]+)\(([A-Za-z0-9,\s]+)\)", linker_part.strip())
         if not m:
             raise ValueError(f"Invalid crosslinker shorthand '@{linker_part}'. Expected e.g. @TBMB(2,9,16).")
         cname = m.group(1).upper()
-        positions = [int(x.strip()) for x in m.group(2).split(",") if x.strip()]
-        shorthand_linker = (cname, positions)
+        raw_args = [x.strip() for x in m.group(2).split(",") if x.strip()]
+        if not raw_args:
+            raise ValueError(f"Invalid crosslinker shorthand '@{linker_part}': missing residue arguments.")
+        shorthand_linker = (cname, raw_args)
         raw = seq_part.strip()
 
     if raw.lower().startswith("cyclo(") and raw.endswith(")"):
@@ -429,9 +578,26 @@ def compile_biln(
 
     monomers: list[MonomerToken] = []
     anchor_groups: dict[int, list[tuple[str, int, int]]] = {}
+    anchor_group_stereos: dict[int, str] = {}
 
     for idx, tok in enumerate(tokens, start=1):
-        anchors = [(int(g), int(r)) for g, r in _ANCHOR_RE.findall(tok)]
+        raw_anchors = _ANCHOR_RE.findall(tok)
+        anchors: list[tuple[int, int]] = []
+        for g_s, r_s, st_s in raw_anchors:
+            g_id, r_pt = int(g_s), int(r_s)
+            anchors.append((g_id, r_pt))
+            if st_s:
+                st_norm = st_s.upper()
+                if st_norm not in {"E", "Z"}:
+                    raise ValueError(
+                        f"Unsupported anchor stereochemistry tag '{st_s}' at position {idx} ({tok}). Expected 'E' or 'Z'."
+                    )
+                prev_st = anchor_group_stereos.get(g_id)
+                if prev_st is not None and prev_st != st_norm:
+                    raise ValueError(
+                        f"Conflicting RCM alkene stereochemistry for anchor group {g_id}: '{prev_st}' vs '{st_norm}'."
+                    )
+                anchor_group_stereos[g_id] = st_norm
         clean_code = _ANCHOR_RE.sub("", tok).strip()
         m_tok = _parse_monomer_code(clean_code, idx, anchors)
         monomers.append(m_tok)
@@ -440,7 +606,12 @@ def compile_biln(
 
     linker_specs: list[tuple[str, list[tuple[int, int]]]] = []
     for comp_str in ext_components_raw:
-        c_anchors = [(int(g), int(r)) for g, r in _ANCHOR_RE.findall(comp_str)]
+        raw_c_anchors = _ANCHOR_RE.findall(comp_str)
+        c_anchors: list[tuple[int, int]] = []
+        for g_s, r_s, st_s in raw_c_anchors:
+            if st_s:
+                raise ValueError(f"Stereochemistry tag '{st_s}' is not supported on external crosslinker '{comp_str}'.")
+            c_anchors.append((int(g_s), int(r_s)))
         cname = _ANCHOR_RE.sub("", comp_str).strip().upper()
         if cname not in CROSSLINK_COMPONENTS:
             raise ValueError(f"Unsupported crosslinker '{cname}'. Registered: {sorted(CROSSLINK_COMPONENTS)}")
@@ -448,8 +619,13 @@ def compile_biln(
         for g_id, arm_idx in c_anchors:
             anchor_groups.setdefault(g_id, []).append((cname, arm_idx, 3))
 
+    def _parse_int_positions(cname_lbl: str, args_list: list[str]) -> list[int]:
+        if not all(a.isdigit() for a in args_list):
+            raise ValueError(f"@{cname_lbl} requires integer residue positions, got {args_list}")
+        return [int(a) for a in args_list]
+
     if shorthand_linker is not None and shorthand_linker[0] == "THIOETHER":
-        _, positions = shorthand_linker
+        positions = _parse_int_positions("THIOETHER", shorthand_linker[1])
         if len(positions) != 2 or positions[0] != 1 or not (2 <= positions[1] <= len(monomers)):
             raise ValueError(
                 f"@thioether(1,k) requires N-terminal position 1 and a Cys position k in 2..{len(monomers)}, got {positions}"
@@ -462,22 +638,14 @@ def compile_biln(
         n_terminus = "chloroacetylated"
         gid = max(anchor_groups.keys(), default=0) + 1
         anchor_groups[gid] = [("PEP", 1, 1), ("PEP", cys_pos, 3)]
-        monomers[0] = MonomerToken(
-            index=monomers[0].index, raw=monomers[0].raw, base_aa=monomers[0].base_aa,
-            stereo=monomers[0].stereo, n_methyl=monomers[0].n_methyl, nnaa_code=monomers[0].nnaa_code,
-            anchors=monomers[0].anchors + ((gid, 1),),
-        )
-        old_c = monomers[cys_pos - 1]
-        monomers[cys_pos - 1] = MonomerToken(
-            index=old_c.index, raw=old_c.raw, base_aa=old_c.base_aa,
-            stereo=old_c.stereo, n_methyl=old_c.n_methyl, nnaa_code=old_c.nnaa_code,
-            anchors=old_c.anchors + ((gid, 3),),
-        )
+        _add_monomer_anchor(monomers, 1, gid, 1)
+        _add_monomer_anchor(monomers, cys_pos, gid, 3)
         shorthand_linker = None
 
     rcm_stereos: dict[tuple[int, int], str] = {}
-    if shorthand_linker is not None and shorthand_linker[0] in {"RCM", "STAPLE", "RCM_E", "RCM_Z"}:
-        cname, positions = shorthand_linker
+    if shorthand_linker is not None and shorthand_linker[0] in {"RCM", "STAPLE", "RCM_E", "RCM_Z", "STAPLE_E", "STAPLE_Z"}:
+        cname, raw_args = shorthand_linker
+        positions = _parse_int_positions(cname, raw_args)
         if len(positions) != 2 or len(set(positions)) != 2:
             raise ValueError(f"@{cname} requires 2 distinct olefin residue positions, got {positions}")
         p1, p2 = positions
@@ -494,29 +662,151 @@ def compile_biln(
                 )
         gid = max(anchor_groups.keys(), default=0) + 1
         anchor_groups[gid] = [("PEP", lo, 3), ("PEP", hi, 3)]
-        for pos in (lo, hi):
-            old_m = monomers[pos - 1]
-            monomers[pos - 1] = MonomerToken(
-                index=old_m.index, raw=old_m.raw, base_aa=old_m.base_aa,
-                stereo=old_m.stereo, n_methyl=old_m.n_methyl, nnaa_code=old_m.nnaa_code,
-                anchors=old_m.anchors + ((gid, 3),),
-            )
-        if cname == "RCM_E":
+        _add_monomer_anchor(monomers, lo, gid, 3)
+        _add_monomer_anchor(monomers, hi, gid, 3)
+        if cname.endswith("_E"):
             rcm_stereos[(lo, hi)] = "E"
-        elif cname == "RCM_Z":
+        elif cname.endswith("_Z"):
             rcm_stereos[(lo, hi)] = "Z"
+        shorthand_linker = None
+
+    if shorthand_linker is not None and shorthand_linker[0] in {"CUAAC", "TRIAZOLE", "CLICK"}:
+        cname, raw_args = shorthand_linker
+        positions = _parse_int_positions(cname, raw_args)
+        if len(positions) != 2 or len(set(positions)) != 2:
+            raise ValueError(f"@{cname} requires 2 distinct click residue positions, got {positions}")
+        p1, p2 = positions
+        if not (1 <= p1 <= len(monomers) and 1 <= p2 <= len(monomers)):
+            raise ValueError(f"@{cname} residue positions {positions} out of range 1..{len(monomers)}")
+        lo, hi = sorted((p1, p2))
+        if hi - lo < 2:
+            raise ValueError(f"@{cname}({lo},{hi}) cannot bridge adjacent or identical residues (min spacing i, i+2).")
+        c1, c2 = monomers[lo - 1].nnaa_code, monomers[hi - 1].nnaa_code
+        valid_click = (
+            (c1 in CLICK_AZIDE_MONOMERS and c2 in CLICK_ALKYNE_MONOMERS)
+            or (c2 in CLICK_AZIDE_MONOMERS and c1 in CLICK_ALKYNE_MONOMERS)
+        )
+        if not valid_click:
+            raise ValueError(
+                f"@{cname}({lo},{hi}) requires one azide monomer {sorted(CLICK_AZIDE_MONOMERS)} and "
+                f"one alkyne monomer {sorted(CLICK_ALKYNE_MONOMERS)}, got '{monomers[lo - 1].raw}' and '{monomers[hi - 1].raw}'."
+            )
+        gid = max(anchor_groups.keys(), default=0) + 1
+        anchor_groups[gid] = [("PEP", lo, 3), ("PEP", hi, 3)]
+        _add_monomer_anchor(monomers, lo, gid, 3)
+        _add_monomer_anchor(monomers, hi, gid, 3)
+        shorthand_linker = None
+
+    if shorthand_linker is not None and shorthand_linker[0] in {
+        "LACTAM", "LACTAM_N", "N_LACTAM", "LACTAM_HEAD", "LACTAM_C", "C_LACTAM", "LACTAM_TAIL",
+    }:
+        cname, raw_args = shorthand_linker
+        n_len = len(monomers)
+        gid = max(anchor_groups.keys(), default=0) + 1
+        if cname in {"LACTAM_N", "N_LACTAM", "LACTAM_HEAD"}:
+            if len(raw_args) == 1 and raw_args[0].isdigit():
+                acid_pos = int(raw_args[0])
+            elif len(raw_args) == 2 and raw_args[0].upper() in {"N", "1"} and raw_args[1].isdigit():
+                acid_pos = int(raw_args[1])
+            else:
+                raise ValueError(f"@{cname} expects (j) or (N,j)/(1,j) with carboxylate residue j in 2..{n_len}, got {raw_args}")
+            if not (2 <= acid_pos <= n_len):
+                raise ValueError(f"@{cname} carboxylate position {acid_pos} must be in 2..{n_len}.")
+            anchor_groups[gid] = [("PEP", 1, 1), ("PEP", acid_pos, 3)]
+            _add_monomer_anchor(monomers, 1, gid, 1)
+            _add_monomer_anchor(monomers, acid_pos, gid, 3)
+        elif cname in {"LACTAM_C", "C_LACTAM", "LACTAM_TAIL"}:
+            if (
+                (len(raw_args) == 1 and raw_args[0].isdigit())
+                or (len(raw_args) == 2 and raw_args[0].isdigit() and raw_args[1].upper() in {"C", str(n_len)})
+            ):
+                amine_pos = int(raw_args[0])
+            else:
+                raise ValueError(f"@{cname} expects (i) or (i,C)/(i,{n_len}) with amine residue i in 1..{n_len - 1}, got {raw_args}")
+            if not (1 <= amine_pos <= n_len - 1):
+                raise ValueError(f"@{cname} amine position {amine_pos} must be in 1..{n_len - 1}.")
+            anchor_groups[gid] = [("PEP", amine_pos, 3), ("PEP", n_len, 2)]
+            _add_monomer_anchor(monomers, amine_pos, gid, 3)
+            _add_monomer_anchor(monomers, n_len, gid, 2)
+        else:
+            if len(raw_args) != 2:
+                raise ValueError(f"@LACTAM requires 2 arguments (i,j), (N,j), or (i,C), got {raw_args}")
+            a_tok, b_tok = raw_args[0].upper(), raw_args[1].upper()
+            if a_tok == "N" and b_tok.isdigit():
+                acid_pos = int(b_tok)
+                if not (2 <= acid_pos <= n_len):
+                    raise ValueError(f"@LACTAM(N,{acid_pos}) carboxylate position must be in 2..{n_len}.")
+                anchor_groups[gid] = [("PEP", 1, 1), ("PEP", acid_pos, 3)]
+                _add_monomer_anchor(monomers, 1, gid, 1)
+                _add_monomer_anchor(monomers, acid_pos, gid, 3)
+            elif b_tok == "N" and a_tok.isdigit():
+                acid_pos = int(a_tok)
+                if not (2 <= acid_pos <= n_len):
+                    raise ValueError(f"@LACTAM({acid_pos},N) carboxylate position must be in 2..{n_len}.")
+                anchor_groups[gid] = [("PEP", 1, 1), ("PEP", acid_pos, 3)]
+                _add_monomer_anchor(monomers, 1, gid, 1)
+                _add_monomer_anchor(monomers, acid_pos, gid, 3)
+            elif b_tok == "C" and a_tok.isdigit():
+                amine_pos = int(a_tok)
+                if not (1 <= amine_pos <= n_len - 1):
+                    raise ValueError(f"@LACTAM({amine_pos},C) amine position must be in 1..{n_len - 1}.")
+                anchor_groups[gid] = [("PEP", amine_pos, 3), ("PEP", n_len, 2)]
+                _add_monomer_anchor(monomers, amine_pos, gid, 3)
+                _add_monomer_anchor(monomers, n_len, gid, 2)
+            elif a_tok == "C" and b_tok.isdigit():
+                amine_pos = int(b_tok)
+                if not (1 <= amine_pos <= n_len - 1):
+                    raise ValueError(f"@LACTAM(C,{amine_pos}) amine position must be in 1..{n_len - 1}.")
+                anchor_groups[gid] = [("PEP", amine_pos, 3), ("PEP", n_len, 2)]
+                _add_monomer_anchor(monomers, amine_pos, gid, 3)
+                _add_monomer_anchor(monomers, n_len, gid, 2)
+            elif a_tok.isdigit() and b_tok.isdigit():
+                p1, p2 = int(a_tok), int(b_tok)
+                if not (1 <= p1 <= n_len and 1 <= p2 <= n_len) or p1 == p2:
+                    raise ValueError(f"@LACTAM({p1},{p2}) requires two distinct residue positions in 1..{n_len}.")
+                r1_role, _ = _lactam_role(monomers[p1 - 1])
+                r2_role, _ = _lactam_role(monomers[p2 - 1])
+                if {r1_role, r2_role} == {"amine", "acid"}:
+                    anchor_groups[gid] = [("PEP", p1, 3), ("PEP", p2, 3)]
+                    _add_monomer_anchor(monomers, p1, gid, 3)
+                    _add_monomer_anchor(monomers, p2, gid, 3)
+                elif p1 == 1 and n_terminus == "free" and r2_role == "acid":
+                    anchor_groups[gid] = [("PEP", 1, 1), ("PEP", p2, 3)]
+                    _add_monomer_anchor(monomers, 1, gid, 1)
+                    _add_monomer_anchor(monomers, p2, gid, 3)
+                elif p2 == 1 and n_terminus == "free" and r1_role == "acid":
+                    anchor_groups[gid] = [("PEP", 1, 1), ("PEP", p1, 3)]
+                    _add_monomer_anchor(monomers, 1, gid, 1)
+                    _add_monomer_anchor(monomers, p1, gid, 3)
+                elif p2 == n_len and c_terminus == "free" and r1_role == "amine":
+                    anchor_groups[gid] = [("PEP", p1, 3), ("PEP", n_len, 2)]
+                    _add_monomer_anchor(monomers, p1, gid, 3)
+                    _add_monomer_anchor(monomers, n_len, gid, 2)
+                elif p1 == n_len and c_terminus == "free" and r2_role == "amine":
+                    anchor_groups[gid] = [("PEP", p2, 3), ("PEP", n_len, 2)]
+                    _add_monomer_anchor(monomers, p2, gid, 3)
+                    _add_monomer_anchor(monomers, n_len, gid, 2)
+                else:
+                    raise ValueError(
+                        f"@LACTAM({p1},{p2}) requires a sidechain amine {sorted(LACTAM_AMINE_MONOMERS)} + "
+                        f"carboxylate {sorted(LACTAM_ACID_MONOMERS)} pair, or free N/C-terminus via @LACTAM_N(j)/@LACTAM(N,j) "
+                        f"or @LACTAM_C(i)/@LACTAM(i,C); got '{monomers[p1 - 1].raw}' and '{monomers[p2 - 1].raw}'."
+                    )
+            else:
+                raise ValueError(f"Invalid @LACTAM arguments {raw_args}. Expected (i,j), (N,j), or (i,C).")
         shorthand_linker = None
 
     if shorthand_linker is not None and shorthand_linker[0] == "THIOACETAL":
         shorthand_linker = ("BTA", shorthand_linker[1])
 
     if shorthand_linker is not None:
-        cname, positions = shorthand_linker
+        cname, raw_args = shorthand_linker
         if cname not in CROSSLINK_COMPONENTS:
             raise ValueError(
                 f"Unsupported crosslinker '{cname}'. Registered: "
-                f"{sorted([*CROSSLINK_COMPONENTS, 'THIOETHER', 'THIOACETAL', 'RCM', 'STAPLE', 'RCM_E', 'RCM_Z'])}"
+                f"{sorted([*CROSSLINK_COMPONENTS, 'THIOETHER', 'THIOACETAL', 'RCM', 'STAPLE', 'RCM_E', 'RCM_Z', 'STAPLE_E', 'STAPLE_Z', 'LACTAM', 'LACTAM_N', 'LACTAM_C', 'CUAAC', 'TRIAZOLE', 'CLICK'])}"
             )
+        positions = _parse_int_positions(cname, raw_args)
         expected_arms = CROSSLINK_COMPONENTS[cname]["arms"]
         if len(positions) != expected_arms or len(set(positions)) != len(positions):
             raise ValueError(f"{cname} requires {expected_arms} distinct residue positions, got {positions}")
@@ -528,11 +818,7 @@ def compile_biln(
             gid = next_gid + arm_i - 1
             anchor_groups[gid] = [("PEP", pos, 3), (cname, arm_i, 3)]
             c_anchors.append((gid, arm_i))
-            old = monomers[pos - 1]
-            monomers[pos - 1] = MonomerToken(
-                index=old.index, raw=old.raw, base_aa=old.base_aa, stereo=old.stereo,
-                n_methyl=old.n_methyl, nnaa_code=old.nnaa_code, anchors=old.anchors + ((gid, 3),),
-            )
+            _add_monomer_anchor(monomers, pos, gid, 3)
         linker_specs.append((cname, c_anchors))
 
     return _assemble_compiled_peptide(
@@ -544,6 +830,7 @@ def compile_biln(
         anchor_groups=anchor_groups,
         linker_specs=linker_specs,
         rcm_stereos=rcm_stereos,
+        anchor_group_stereos=anchor_group_stereos,
         pH=pH,
         verify_rdkit=verify_rdkit,
         experimental_conditions=experimental_conditions,
@@ -696,6 +983,7 @@ def _assemble_compiled_peptide(
     anchor_groups: dict[int, list[tuple[str, int, int]]],
     linker_specs: list[tuple[str, list[tuple[int, int]]]],
     rcm_stereos: dict[tuple[int, int], str] | None = None,
+    anchor_group_stereos: dict[int, str] | None = None,
     pH: float,
     verify_rdkit: bool,
     experimental_conditions: dict[str, Any] | None,
@@ -710,10 +998,18 @@ def _assemble_compiled_peptide(
     sulfonium_residues: set[int] = set()
     disulfide_pairs: list[tuple[int, int]] = []
     lactam_pairs: list[tuple[int, int]] = []
+    head_to_sidechain_lactams: list[tuple[int, int]] = []
+    sidechain_to_tail_lactams: list[tuple[int, int]] = []
     thioether_pairs: list[tuple[int, int]] = []
     rcm_pairs: list[tuple[int, int]] = []
+    click_pairs: list[tuple[int, int]] = []
     rcm_stereo_map = dict(rcm_stereos or {})
+    gid_stereo_map = dict(anchor_group_stereos or {})
     head_to_tail = head_to_tail_flag
+    used_pep_endpoints: set[tuple[int, int]] = set()
+    if head_to_tail:
+        used_pep_endpoints.add((1, 1))
+        used_pep_endpoints.add((N, 2))
 
     for cname, c_anchors in linker_specs:
         cinfo = CROSSLINK_COMPONENTS[cname]
@@ -732,17 +1028,37 @@ def _assemble_compiled_peptide(
         endpoints = anchor_groups[gid]
         if len(endpoints) != 2:
             raise ValueError(f"Anchor group {gid} must connect exact 2 endpoints, got {endpoints}")
+        for ent, pos, rpt in endpoints:
+            if ent == "PEP":
+                if not (1 <= pos <= N):
+                    raise ValueError(f"Anchor group {gid} residue position {pos} out of range 1..{N}")
+                ep_key = (pos, rpt)
+                if ep_key in used_pep_endpoints:
+                    raise ValueError(
+                        f"Duplicate covalent attachment on residue {pos} R{rpt} (cannot reuse the same terminus or sidechain)."
+                    )
+                used_pep_endpoints.add(ep_key)
         (e1, p1, r1), (e2, p2, r2) = endpoints
+        gid_stereo = gid_stereo_map.get(gid)
         if e1 == "PEP" and e2 == "PEP":
             if {r1, r2} == {1, 2} and {p1, p2} == {1, N}:
+                if gid_stereo is not None:
+                    raise ValueError(f"Alkene E/Z stereochemistry tag on anchor group {gid} is only valid for RCM olefin staples.")
                 head_to_tail = True
             elif r1 == 3 and r2 == 3:
+                if p1 == p2:
+                    raise ValueError(f"Cannot form intra-residue sidechain bridge on residue {p1}.")
                 m1, m2 = monomers[p1 - 1], monomers[p2 - 1]
                 aa1, aa2 = m1.base_aa, m2.base_aa
                 if m1.nnaa_code in STAPLE_OLEFIN_MONOMERS and m2.nnaa_code in STAPLE_OLEFIN_MONOMERS:
                     lo, hi = sorted((p1, p2))
                     if hi - lo < 2:
                         raise ValueError(f"Hydrocarbon RCM staple ({lo},{hi}) requires spacing >= 2 residues.")
+                    if gid_stereo is not None:
+                        prev = rcm_stereo_map.get((lo, hi))
+                        if prev is not None and prev != gid_stereo:
+                            raise ValueError(f"Conflicting RCM alkene stereochemistry for ({lo},{hi}): '{prev}' vs '{gid_stereo}'.")
+                        rcm_stereo_map[(lo, hi)] = gid_stereo
                     rcm_pairs.append((lo, hi))
                     c1_len = int(NNAA_MONOMERS[monomers[lo - 1].nnaa_code]["alkenyl_carbons"])
                     c2_len = int(NNAA_MONOMERS[monomers[hi - 1].nnaa_code]["alkenyl_carbons"])
@@ -762,7 +1078,35 @@ def _assemble_compiled_peptide(
                             "olefin_geometry": rcm_stereo_map.get((lo, hi), "unspecified"),
                         }
                     )
-                elif aa1 == "C" and aa2 == "C":
+                elif (
+                    (m1.nnaa_code in CLICK_AZIDE_MONOMERS and m2.nnaa_code in CLICK_ALKYNE_MONOMERS)
+                    or (m2.nnaa_code in CLICK_AZIDE_MONOMERS and m1.nnaa_code in CLICK_ALKYNE_MONOMERS)
+                ):
+                    if gid_stereo is not None:
+                        raise ValueError(f"Alkene E/Z stereochemistry tag on anchor group {gid} is only valid for RCM olefin staples.")
+                    lo, hi = sorted((p1, p2))
+                    if hi - lo < 2:
+                        raise ValueError(f"CuAAC 1,4-triazole bridge ({lo},{hi}) requires spacing >= 2 residues.")
+                    azide_pos = p1 if m1.nnaa_code in CLICK_AZIDE_MONOMERS else p2
+                    alkyne_pos = p2 if m1.nnaa_code in CLICK_AZIDE_MONOMERS else p1
+                    c_az = int(NNAA_MONOMERS[monomers[azide_pos - 1].nnaa_code]["click_tether_carbons"])
+                    c_alk = int(NNAA_MONOMERS[monomers[alkyne_pos - 1].nnaa_code]["click_tether_carbons"])
+                    click_pairs.append((azide_pos, alkyne_pos))
+                    connections.append(
+                        {
+                            "connection_id": f"cuaac_triazole_1_4_{azide_pos}_{alkyne_pos}",
+                            "atom1": f"PEP:{azide_pos}:N1",
+                            "atom2": f"PEP:{alkyne_pos}:C4",
+                            "bond_order": 1,
+                            "regiochemistry": "1,4-disubstituted-1,2,3-triazole",
+                            "azide_residue": azide_pos,
+                            "alkyne_residue": alkyne_pos,
+                            "tether_carbons": c_az + c_alk,
+                        }
+                    )
+                elif aa1 == "C" and aa2 == "C" and m1.nnaa_code is None and m2.nnaa_code is None:
+                    if gid_stereo is not None:
+                        raise ValueError(f"Alkene E/Z stereochemistry tag on anchor group {gid} is only valid for RCM olefin staples.")
                     lo, hi = sorted((p1, p2))
                     disulfide_pairs.append((lo, hi))
                     connections.append(
@@ -773,25 +1117,34 @@ def _assemble_compiled_peptide(
                             "bond_order": 1,
                         }
                     )
-                elif {aa1, aa2} in ({"K", "D"}, {"K", "E"}):
-                    k_pos = p1 if aa1 == "K" else p2
-                    de_pos = p2 if aa1 == "K" else p1
-                    de_atom = "CG" if monomers[de_pos - 1].base_aa == "D" else "CD"
-                    lactam_pairs.append((k_pos, de_pos))
-                    connections.append(
-                        {
-                            "connection_id": f"lactam_{k_pos}_{de_pos}",
-                            "atom1": f"PEP:{k_pos}:NZ",
-                            "atom2": f"PEP:{de_pos}:{de_atom}",
-                            "bond_order": 1,
-                        }
-                    )
                 else:
-                    raise ValueError(f"Unsupported sidechain-sidechain cyclization between {m1.raw}{p1} and {m2.raw}{p2}")
+                    role1, atom1_n = _lactam_role(m1)
+                    role2, atom2_n = _lactam_role(m2)
+                    if {role1, role2} == {"amine", "acid"}:
+                        if gid_stereo is not None:
+                            raise ValueError(f"Alkene E/Z stereochemistry tag on anchor group {gid} is only valid for RCM olefin staples.")
+                        k_pos = p1 if role1 == "amine" else p2
+                        de_pos = p2 if role1 == "amine" else p1
+                        k_atom = atom1_n if role1 == "amine" else atom2_n
+                        de_atom = atom2_n if role1 == "amine" else atom1_n
+                        lactam_pairs.append((k_pos, de_pos))
+                        connections.append(
+                            {
+                                "connection_id": f"lactam_{k_pos}_{de_pos}",
+                                "atom1": f"PEP:{k_pos}:{k_atom}",
+                                "atom2": f"PEP:{de_pos}:{de_atom}",
+                                "bond_order": 1,
+                                "lactam_mode": "sidechain_to_sidechain",
+                            }
+                        )
+                    else:
+                        raise ValueError(f"Unsupported sidechain-sidechain cyclization between {m1.raw}{p1} and {m2.raw}{p2}")
             elif n_terminus == "chloroacetylated" and (
-                (p1 == 1 and r1 == 1 and r2 == 3 and monomers[p2 - 1].base_aa == "C")
-                or (p2 == 1 and r2 == 1 and r1 == 3 and monomers[p1 - 1].base_aa == "C")
+                (p1 == 1 and r1 == 1 and r2 == 3 and monomers[p2 - 1].base_aa == "C" and monomers[p2 - 1].nnaa_code is None)
+                or (p2 == 1 and r2 == 1 and r1 == 3 and monomers[p1 - 1].base_aa == "C" and monomers[p1 - 1].nnaa_code is None)
             ):
+                if gid_stereo is not None:
+                    raise ValueError(f"Alkene E/Z stereochemistry tag on anchor group {gid} is only valid for RCM olefin staples.")
                 cys_pos = p2 if (p1 == 1 and r1 == 1) else p1
                 thioether_pairs.append((1, cys_pos))
                 connections.append(
@@ -802,9 +1155,63 @@ def _assemble_compiled_peptide(
                         "bond_order": 1,
                     }
                 )
+            elif (p1 == 1 and r1 == 1 and r2 == 3) or (p2 == 1 and r2 == 1 and r1 == 3):
+                if gid_stereo is not None:
+                    raise ValueError(f"Alkene E/Z stereochemistry tag on anchor group {gid} is only valid for RCM olefin staples.")
+                de_pos = p2 if (p1 == 1 and r1 == 1) else p1
+                if n_terminus != "free":
+                    raise ValueError(
+                        f"Head-to-sidechain lactam requires a free N-terminus, got n_terminus='{n_terminus}'."
+                    )
+                if de_pos <= 1:
+                    raise ValueError(f"Head-to-sidechain lactam carboxylate residue must be >= 2, got {de_pos}.")
+                de_role, de_atom = _lactam_role(monomers[de_pos - 1])
+                if de_role != "acid":
+                    raise ValueError(
+                        f"Head-to-sidechain lactam requires a sidechain carboxylate {sorted(LACTAM_ACID_MONOMERS)} "
+                        f"at position {de_pos}, got '{monomers[de_pos - 1].raw}'."
+                    )
+                head_to_sidechain_lactams.append((1, de_pos))
+                connections.append(
+                    {
+                        "connection_id": f"lactam_head_to_sidechain_1_{de_pos}",
+                        "atom1": "PEP:1:N",
+                        "atom2": f"PEP:{de_pos}:{de_atom}",
+                        "bond_order": 1,
+                        "lactam_mode": "head_to_sidechain",
+                    }
+                )
+            elif (p2 == N and r2 == 2 and r1 == 3) or (p1 == N and r1 == 2 and r2 == 3):
+                if gid_stereo is not None:
+                    raise ValueError(f"Alkene E/Z stereochemistry tag on anchor group {gid} is only valid for RCM olefin staples.")
+                amine_pos = p1 if (p2 == N and r2 == 2) else p2
+                if c_terminus != "free":
+                    raise ValueError(
+                        f"Sidechain-to-tail lactam requires a free C-terminus, got c_terminus='{c_terminus}'."
+                    )
+                if amine_pos >= N:
+                    raise ValueError(f"Sidechain-to-tail lactam amine residue must be <= {N - 1}, got {amine_pos}.")
+                am_role, am_atom = _lactam_role(monomers[amine_pos - 1])
+                if am_role != "amine":
+                    raise ValueError(
+                        f"Sidechain-to-tail lactam requires a sidechain amine {sorted(LACTAM_AMINE_MONOMERS)} "
+                        f"at position {amine_pos}, got '{monomers[amine_pos - 1].raw}'."
+                    )
+                sidechain_to_tail_lactams.append((amine_pos, N))
+                connections.append(
+                    {
+                        "connection_id": f"lactam_sidechain_to_tail_{amine_pos}_{N}",
+                        "atom1": f"PEP:{amine_pos}:{am_atom}",
+                        "atom2": f"PEP:{N}:C",
+                        "bond_order": 1,
+                        "lactam_mode": "sidechain_to_tail",
+                    }
+                )
             else:
                 raise ValueError(f"Unsupported peptide-peptide BILN R-group pairing: {endpoints}")
         else:
+            if gid_stereo is not None:
+                raise ValueError(f"Alkene E/Z stereochemistry tag on anchor group {gid} is only valid for RCM olefin staples.")
             pep_ent, linker_ent = ((e1, p1, r1), (e2, p2, r2)) if e1 == "PEP" else ((e2, p2, r2), (e1, p1, r1))
             _, res_idx, _ = pep_ent
             cname, arm_idx, _ = linker_ent
@@ -837,6 +1244,8 @@ def _assemble_compiled_peptide(
     if head_to_tail:
         if n_terminus != "free" or c_terminus != "free":
             raise ValueError("Head-to-tail cyclic topology requires uncapped N and C termini.")
+        if head_to_sidechain_lactams or sidechain_to_tail_lactams:
+            raise ValueError("Head-to-tail cyclization conflicts with terminal head/tail lactam bridges.")
         connections.insert(
             0,
             {
@@ -847,26 +1256,31 @@ def _assemble_compiled_peptide(
             },
         )
 
-    lactam_flat = {p for pair in lactam_pairs for p in pair}
+    n_term_cyclized = head_to_tail or bool(head_to_sidechain_lactams)
+    c_term_cyclized = head_to_tail or bool(sidechain_to_tail_lactams)
+    lactam_sc_flat = (
+        {p for pair in lactam_pairs for p in pair}
+        | {de_pos for _, de_pos in head_to_sidechain_lactams}
+        | {am_pos for am_pos, _ in sidechain_to_tail_lactams}
+    )
     disulfide_flat = {p for pair in disulfide_pairs for p in pair}
     thioether_cys_flat = {c_pos for _, c_pos in thioether_pairs}
     total_charge = 0
 
-    if not head_to_tail:
-        if n_terminus == "free":
-            n_pka = 8.0
-            if abs(pH - n_pka) < 1.0:
-                microstate_sensitive.append({"site": "N_terminus", "residue": 1, "pKa": n_pka, "pH": pH})
-            if pH <= n_pka:
-                total_charge += 1
-                charge_states.append({"residue": 1, "atom_name": "N", "formal_charge": 1, "basis": f"protonated N-terminus at pH {pH}"})
-        if c_terminus == "free":
-            c_pka = 3.1
-            if abs(pH - c_pka) < 1.0:
-                microstate_sensitive.append({"site": "C_terminus", "residue": N, "pKa": c_pka, "pH": pH})
-            if pH >= c_pka:
-                total_charge -= 1
-                charge_states.append({"residue": N, "atom_name": "OXT", "formal_charge": -1, "basis": f"deprotonated C-terminus at pH {pH}"})
+    if not n_term_cyclized and n_terminus == "free":
+        n_pka = 8.0
+        if abs(pH - n_pka) < 1.0:
+            microstate_sensitive.append({"site": "N_terminus", "residue": 1, "pKa": n_pka, "pH": pH})
+        if pH <= n_pka:
+            total_charge += 1
+            charge_states.append({"residue": 1, "atom_name": "N", "formal_charge": 1, "basis": f"protonated N-terminus at pH {pH}"})
+    if not c_term_cyclized and c_terminus == "free":
+        c_pka = 3.1
+        if abs(pH - c_pka) < 1.0:
+            microstate_sensitive.append({"site": "C_terminus", "residue": N, "pKa": c_pka, "pH": pH})
+        if pH >= c_pka:
+            total_charge -= 1
+            charge_states.append({"residue": N, "atom_name": "OXT", "formal_charge": -1, "basis": f"deprotonated C-terminus at pH {pH}"})
 
     for m in monomers:
         if m.index in sulfonium_residues:
@@ -880,7 +1294,7 @@ def _assemble_compiled_peptide(
                 }
             )
             continue
-        if m.index in lactam_flat or m.index in disulfide_flat or m.index in thioether_cys_flat:
+        if m.index in lactam_sc_flat or m.index in disulfide_flat or m.index in thioether_cys_flat:
             continue
 
         if m.nnaa_code is not None:
@@ -975,12 +1389,27 @@ def _assemble_compiled_peptide(
                 }
             )
 
+    total_bridge_count = (
+        len(rcm_pairs)
+        + len(click_pairs)
+        + len(linker_specs)
+        + len(disulfide_pairs)
+        + len(lactam_pairs)
+        + len(head_to_sidechain_lactams)
+        + len(sidechain_to_tail_lactams)
+        + len(thioether_pairs)
+        + (1 if head_to_tail else 0)
+    )
     if any(CROSSLINK_COMPONENTS[c]["arms"] >= 3 for c, _ in linker_specs):
         topology_class = "crosslinked_bicyclic"
-    elif rcm_pairs and (len(rcm_pairs) >= 2 or linker_specs or disulfide_pairs or lactam_pairs):
+    elif rcm_pairs and total_bridge_count >= 2:
         topology_class = "multi_stapled_bicyclic"
     elif rcm_pairs:
         topology_class = "hydrocarbon_stapled_cyclic"
+    elif click_pairs and total_bridge_count >= 2:
+        topology_class = "multi_bridge_bicyclic"
+    elif click_pairs:
+        topology_class = "triazole_click_cyclic"
     elif linker_specs:
         explicit_topos = [CROSSLINK_COMPONENTS[c].get("topology_class") for c, _ in linker_specs if CROSSLINK_COMPONENTS[c].get("topology_class")]
         topology_class = explicit_topos[0] if len(linker_specs) == 1 and explicit_topos else "crosslinked_monocyclic"
@@ -990,6 +1419,12 @@ def _assemble_compiled_peptide(
         topology_class = "disulfide_cyclic"
     elif thioether_pairs:
         topology_class = "thioether_lariat_cyclic" if any(c < N for _, c in thioether_pairs) else "thioether_cyclic"
+    elif head_to_sidechain_lactams and sidechain_to_tail_lactams:
+        topology_class = "multi_bridge_bicyclic"
+    elif head_to_sidechain_lactams:
+        topology_class = "head_to_sidechain_lactam_cyclic"
+    elif sidechain_to_tail_lactams:
+        topology_class = "sidechain_to_tail_lactam_cyclic"
     elif lactam_pairs:
         topology_class = "lactam_cyclic"
     else:
@@ -1007,9 +1442,12 @@ def _assemble_compiled_peptide(
         head_to_tail=head_to_tail,
         disulfide_pairs=disulfide_pairs,
         lactam_pairs=lactam_pairs,
+        head_to_sidechain_lactams=head_to_sidechain_lactams,
+        sidechain_to_tail_lactams=sidechain_to_tail_lactams,
         thioether_pairs=thioether_pairs,
         rcm_pairs=rcm_pairs,
         rcm_stereos=rcm_stereo_map,
+        click_pairs=click_pairs,
         linker_specs=linker_specs,
         anchor_groups=anchor_groups,
     )
@@ -1055,9 +1493,12 @@ def _assemble_compiled_peptide(
                 head_to_tail=head_to_tail,
                 disulfide_pairs=disulfide_pairs,
                 lactam_pairs=lactam_pairs,
+                head_to_sidechain_lactams=head_to_sidechain_lactams,
+                sidechain_to_tail_lactams=sidechain_to_tail_lactams,
                 thioether_pairs=thioether_pairs,
                 rcm_pairs=rcm_pairs,
                 rcm_stereos=rcm_stereo_map,
+                click_pairs=click_pairs,
                 linker_specs=linker_specs,
                 anchor_groups=anchor_groups,
                 pH=pH,
@@ -1098,9 +1539,12 @@ def _format_canonical_notations(
     head_to_tail: bool,
     disulfide_pairs: list[tuple[int, int]],
     lactam_pairs: list[tuple[int, int]],
+    head_to_sidechain_lactams: list[tuple[int, int]] = (),
+    sidechain_to_tail_lactams: list[tuple[int, int]] = (),
     thioether_pairs: list[tuple[int, int]] = (),
     rcm_pairs: list[tuple[int, int]] = (),
     rcm_stereos: dict[tuple[int, int], str] | None = None,
+    click_pairs: list[tuple[int, int]] = (),
     linker_specs: list[tuple[str, list[tuple[int, int]]]],
     anchor_groups: dict[int, list[tuple[str, int, int]]],
 ) -> tuple[str, str]:
@@ -1123,7 +1567,16 @@ def _format_canonical_notations(
         helm_conns.append(f"PEPTIDE1,PEPTIDE1,{lo + offset}:R3-{hi + offset}:R3")
         gid_counter += 1
 
+    stereo_lookup = rcm_stereos or {}
     for lo, hi in sorted(rcm_pairs):
+        st = stereo_lookup.get((lo, hi))
+        rcm_tag = f"({gid_counter},3,{st})" if st in {"E", "Z"} else f"({gid_counter},3)"
+        res_anchors.setdefault(lo, []).append(rcm_tag)
+        res_anchors.setdefault(hi, []).append(rcm_tag)
+        helm_conns.append(f"PEPTIDE1,PEPTIDE1,{lo + offset}:R3-{hi + offset}:R3")
+        gid_counter += 1
+
+    for lo, hi in sorted(tuple(sorted(pair)) for pair in click_pairs):
         res_anchors.setdefault(lo, []).append(f"({gid_counter},3)")
         res_anchors.setdefault(hi, []).append(f"({gid_counter},3)")
         helm_conns.append(f"PEPTIDE1,PEPTIDE1,{lo + offset}:R3-{hi + offset}:R3")
@@ -1133,6 +1586,18 @@ def _format_canonical_notations(
         res_anchors.setdefault(k_pos, []).append(f"({gid_counter},3)")
         res_anchors.setdefault(de_pos, []).append(f"({gid_counter},3)")
         helm_conns.append(f"PEPTIDE1,PEPTIDE1,{k_pos + offset}:R3-{de_pos + offset}:R3")
+        gid_counter += 1
+
+    for n_pos, de_pos in sorted(head_to_sidechain_lactams):
+        res_anchors.setdefault(n_pos, []).append(f"({gid_counter},1)")
+        res_anchors.setdefault(de_pos, []).append(f"({gid_counter},3)")
+        helm_conns.append(f"PEPTIDE1,PEPTIDE1,{n_pos + offset}:R1-{de_pos + offset}:R3")
+        gid_counter += 1
+
+    for am_pos, c_pos in sorted(sidechain_to_tail_lactams):
+        res_anchors.setdefault(am_pos, []).append(f"({gid_counter},3)")
+        res_anchors.setdefault(c_pos, []).append(f"({gid_counter},2)")
+        helm_conns.append(f"PEPTIDE1,PEPTIDE1,{am_pos + offset}:R3-{c_pos + offset}:R2")
         gid_counter += 1
 
     for n_pos, cys_pos in sorted(thioether_pairs):
@@ -1197,9 +1662,12 @@ def build_rdkit_smiles_from_compiled(
     head_to_tail: bool,
     disulfide_pairs: list[tuple[int, int]],
     lactam_pairs: list[tuple[int, int]],
+    head_to_sidechain_lactams: list[tuple[int, int]] = (),
+    sidechain_to_tail_lactams: list[tuple[int, int]] = (),
     thioether_pairs: list[tuple[int, int]] = (),
     rcm_pairs: list[tuple[int, int]] = (),
     rcm_stereos: dict[tuple[int, int], str] | None = None,
+    click_pairs: list[tuple[int, int]] = (),
     linker_specs: list[tuple[str, list[tuple[int, int]]]],
     anchor_groups: dict[int, list[tuple[str, int, int]]],
     pH: float = 7.4,
@@ -1230,6 +1698,18 @@ def build_rdkit_smiles_from_compiled(
         lactam_tags[k_pos] = t
         lactam_tags[de_pos] = t
 
+    head_to_sc_n_tag = ""
+    for _, de_pos in head_to_sidechain_lactams:
+        t = alloc_ring()
+        head_to_sc_n_tag = t
+        lactam_tags[de_pos] = t
+
+    sc_to_tail_c_tag = ""
+    for am_pos, _ in sidechain_to_tail_lactams:
+        t = alloc_ring()
+        sc_to_tail_c_tag = t
+        lactam_tags[am_pos] = t
+
     thioether_n_tag = ""
     thioether_cys_tags: dict[int, str] = {}
     for _, cys_pos in thioether_pairs:
@@ -1251,6 +1731,12 @@ def build_rdkit_smiles_from_compiled(
         else:
             rcm_tags[lo] = (t, "")
             rcm_tags[hi] = (t, "")
+
+    click_tags: dict[int, tuple[str, str]] = {}
+    for azide_pos, alkyne_pos in click_pairs:
+        t = alloc_ring()
+        click_tags[azide_pos] = (t, "azide")
+        click_tags[alkyne_pos] = (t, "alkyne")
 
     linker_arm_tags: dict[int, str] = {}
     linker_smiles_fragments: list[str] = []
@@ -1290,19 +1776,20 @@ def build_rdkit_smiles_from_compiled(
         is_first = m.index == 1
         is_last = m.index == N
         nnaa_meta = NNAA_MONOMERS.get(m.nnaa_code or "", {})
+        n_ring_tag = h2t_tag or head_to_sc_n_tag
 
         if m.nnaa_code == "Hyp" or (m.nnaa_code is None and m.base_aa == "P"):
             p_ring = alloc_ring()
             ca_chir = "[C@@H]" if m.stereo != "D" else "[C@H]"
-            if is_first and not head_to_tail and n_terminus == "free":
+            if is_first and n_ring_tag:
+                n_str = f"N{n_ring_tag}{p_ring}"
+            elif is_first and n_terminus == "free":
                 n_str = f"[NH2+]{p_ring}" if pH <= 8.0 else f"N{p_ring}"
-            elif is_first and not head_to_tail and n_terminus == "acetylated":
+            elif is_first and n_terminus == "acetylated":
                 n_str = f"CC(=O)N{p_ring}"
-            elif is_first and not head_to_tail and n_terminus == "chloroacetylated":
+            elif is_first and n_terminus == "chloroacetylated":
                 cap_prefix = f"C{thioether_n_tag}C(=O)" if thioether_n_tag else "ClCC(=O)"
                 n_str = f"{cap_prefix}N{p_ring}"
-            elif is_first and head_to_tail:
-                n_str = f"N{h2t_tag}{p_ring}"
             else:
                 n_str = f"N{p_ring}"
             if m.nnaa_code == "Hyp":
@@ -1319,7 +1806,9 @@ def build_rdkit_smiles_from_compiled(
                 r_sub = nnaa_meta["n_substituent"] if pH >= pka else nnaa_meta["n_substituent_neutral"]
             else:
                 r_sub = nnaa_meta["n_substituent"]
-            if is_first and not head_to_tail:
+            if is_first and n_ring_tag:
+                n_str = f"N{n_ring_tag}({r_sub})"
+            elif is_first:
                 if n_terminus == "acetylated":
                     n_str = f"CC(=O)N({r_sub})"
                 elif n_terminus == "chloroacetylated":
@@ -1327,14 +1816,14 @@ def build_rdkit_smiles_from_compiled(
                     n_str = f"{cap_prefix}N({r_sub})"
                 else:
                     n_str = f"[NH2+]({r_sub})" if pH <= 8.0 else f"N({r_sub})"
-            elif is_first and head_to_tail:
-                n_str = f"N{h2t_tag}({r_sub})"
             else:
                 n_str = f"N({r_sub})"
             core = f"{n_str}C"
         else:
             me_branch = "(C)" if m.n_methyl else ""
-            if is_first and not head_to_tail:
+            if is_first and n_ring_tag:
+                n_str = f"N{n_ring_tag}{me_branch}"
+            elif is_first:
                 if n_terminus == "acetylated":
                     n_str = f"CC(=O)N{me_branch}"
                 elif n_terminus == "chloroacetylated":
@@ -1345,8 +1834,6 @@ def build_rdkit_smiles_from_compiled(
                         n_str = "[NH2+](C)" if m.n_methyl else "[NH3+]"
                     else:
                         n_str = "N(C)" if m.n_methyl else "N"
-            elif is_first and head_to_tail:
-                n_str = f"N{h2t_tag}{me_branch}"
             else:
                 n_str = f"N{me_branch}"
 
@@ -1357,12 +1844,14 @@ def build_rdkit_smiles_from_compiled(
                 lactam_tag=lactam_tags.get(m.index),
                 linker_tag=linker_arm_tags.get(m.index) or thioether_cys_tags.get(m.index),
                 rcm_tag=rcm_tags.get(m.index),
+                click_tag=click_tags.get(m.index),
                 is_sulfonium=(m.index in sulfonium_set),
             )
             core = f"{n_str}{ca_str}"
 
-        if is_last and head_to_tail:
-            c_str = f"C{h2t_tag}(=O)"
+        c_ring_tag = h2t_tag or sc_to_tail_c_tag
+        if is_last and c_ring_tag:
+            c_str = f"C{c_ring_tag}(=O)"
         elif is_last and c_terminus == "primary_amide":
             c_str = "C(=O)N"
         elif is_last and c_terminus == "free":
@@ -1397,6 +1886,7 @@ def _residue_ca_smiles(
     lactam_tag: str | None,
     linker_tag: str | None,
     rcm_tag: tuple[str, str] | None = None,
+    click_tag: tuple[str, str] | None = None,
     is_sulfonium: bool,
 ) -> str:
     chir = "[C@@H]" if m.stereo != "D" else "[C@H]"
@@ -1407,30 +1897,21 @@ def _residue_ca_smiles(
                 tag, slash = rcm_tag
                 return f"{nnaa_meta['rcm_prefix']}{slash}C={tag})"
             return str(nnaa_meta["ca"])
-        if m.nnaa_code == "Aib":
-            return "C(C)(C)"
-        if m.nnaa_code == "Nle":
-            return f"{chir}(CCCC)"
-        if m.nnaa_code == "Orn":
-            return f"{chir}(CCC[NH3+])" if pH <= 10.76 else f"{chir}(CCCN)"
-        if m.nnaa_code == "Dab":
-            return f"{chir}(CC[NH3+])" if pH <= 9.70 else f"{chir}(CCN)"
-        if m.nnaa_code == "Cha":
-            return f"{chir}(CC1CCCCC1)"
-        if m.nnaa_code == "Nal":
-            return f"{chir}(Cc1ccc2ccccc2c1)"
-        if m.nnaa_code == "hSer":
-            return f"{chir}(CCO)"
-        if m.nnaa_code == "bAla":
-            return "CC"
-        if m.nnaa_code == "b3hAla":
-            return "[C@@H](C)C"
-        if m.nnaa_code == "b3hPhe":
-            return "[C@@H](Cc1ccccc1)C"
-        if m.nnaa_code == "b3hLys":
-            return "[C@@H](CCCC[NH3+])C" if pH <= 10.53 else "[C@@H](CCCCN)C"
-        if m.nnaa_code == "b3hGlu":
-            return "[C@@H](CCC(=O)[O-])C" if pH >= 4.25 else "[C@@H](CCC(=O)O)C"
+        if nnaa_meta.get("click_role") and click_tag is not None:
+            tag, role = click_tag
+            if role == "azide":
+                return f"{nnaa_meta['click_prefix']}n1nnc{tag}c1)"
+            return f"{nnaa_meta['click_prefix']}{tag})"
+        if lactam_tag and "ca_lactam" in nnaa_meta:
+            return str(nnaa_meta["ca_lactam"]).format(tag=lactam_tag)
+        pka = nnaa_meta.get("pka")
+        ion_kind = nnaa_meta.get("ionizable")
+        if pka is not None and "ca_neutral" in nnaa_meta:
+            if ion_kind == "base":
+                return str(nnaa_meta["ca"] if pH <= pka else nnaa_meta["ca_neutral"])
+            if ion_kind == "acid":
+                return str(nnaa_meta["ca"] if pH >= pka else nnaa_meta["ca_neutral"])
+        return str(nnaa_meta["ca"])
 
     aa = m.base_aa
     if aa == "G":

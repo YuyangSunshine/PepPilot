@@ -238,7 +238,7 @@ def test_terminal_caps_and_charge_conservation():
         assert audit_formal_charge_conservation(bad_q, bad_e)["code"] == "charge_array_invalid"  # type: ignore[arg-type]
 
     bundles = audit_all_provisional_bundles()
-    assert bundles["ok"] is True and bundles["bundle_count"] == 8 and len(bundles["passed_bundles"]) == 8
+    assert bundles["ok"] is True and bundles["bundle_count"] == 10 and len(bundles["passed_bundles"]) == 10
 
 
 # ---------------------------------------------------------------------------
