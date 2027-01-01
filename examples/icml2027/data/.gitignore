@@ -1,0 +1,5 @@
+# Downloaded source datasets and derived structure files stay local.
+raw/
+derived/
+work/
+__pycache__/

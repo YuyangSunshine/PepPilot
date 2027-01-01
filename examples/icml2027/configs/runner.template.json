@@ -1,0 +1,22 @@
+{
+  "experiment_id": "peppilot-application-development",
+  "mode": "development",
+  "protocol": {
+    "id": "application-development-v1",
+    "frozen": false
+  },
+  "methods": ["best_of_n", "fixed_strategy", "react", "mcts", "peppilot"],
+  "repeats": [0, 1, 2],
+  "model_profiles": [null],
+  "limits": {
+    "candidate_evaluations": 32,
+    "validation_calls": 4,
+    "proposal_attempts": 64,
+    "llm_tokens": 80000
+  },
+  "settings": {
+    "scoring_profile": "rdkit_3d_development"
+  },
+  "required_modules": ["rdkit", "numpy", "scipy"],
+  "tasks": []
+}

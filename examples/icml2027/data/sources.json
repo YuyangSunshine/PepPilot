@@ -1,0 +1,37 @@
+{
+  "schema_version": "peppilot-data-sources/1.0",
+  "sources": [
+    {
+      "name": "CycPepBenchmark reference Dataset",
+      "repository": "novonordisk-research/CycPepBenchmark",
+      "commit": "3191b55d5db571b207386f5239b168a869ba6dbc",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2025 JVDJ (Jovan Damjanovic)",
+      "license_url": "https://github.com/novonordisk-research/CycPepBenchmark/blob/3191b55d5db571b207386f5239b168a869ba6dbc/LICENSE",
+      "local_directory": "raw/cycpepbenchmark",
+      "redistribute_whole_dataset": false,
+      "source_index": {
+        "url": "https://raw.githubusercontent.com/novonordisk-research/CycPepBenchmark/3191b55d5db571b207386f5239b168a869ba6dbc/Dataset/data.csv",
+        "sha256": "d56a2845beb03af6c2b9648121fc303fce3e91c7c5573ea35ccdb910ed7e1143"
+      },
+      "reference_archive": {
+        "url": "https://raw.githubusercontent.com/novonordisk-research/CycPepBenchmark/3191b55d5db571b207386f5239b168a869ba6dbc/Dataset/pdbs.zip",
+        "sha256": "af171ccbed06d138893e431dc16399a7e3f1c5037db2c7a6359f3a00b248c3f1"
+      },
+      "access": "Public, no account or license acceptance requested",
+      "use": "Observed reference structures only; no Results predictions or affinity labels"
+    },
+    {
+      "name": "Propedia 26 supplementary metadata",
+      "repository": "LBS-UFMG/propedia26-sm",
+      "commit": "89145f31aa752cc18a867b4d7357719bc7f9d751",
+      "license": "No root license file in pinned supplementary repository; metadata retained locally for audit",
+      "local_path": "raw/propedia26/metadata.csv",
+      "url": "https://raw.githubusercontent.com/LBS-UFMG/propedia26-sm/89145f31aa752cc18a867b4d7357719bc7f9d751/data/propedia26_v15.csv",
+      "sha256": "c55fcb159691d4370f7894667ce69499a549d12c028dff05dec1511131794a86",
+      "redistribute_whole_dataset": false,
+      "access": "Public, no account or license acceptance requested",
+      "use": "Metadata eligibility counts only; no predicted affinity column is treated as an experimental label"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "experiment_id": "peppilot-development-five-methods-v1",
+  "mode": "development",
+  "protocol": {"id": "reference-pose-development-b32-q4-v1", "frozen": false},
+  "methods": ["best_of_n", "fixed_strategy", "react", "mcts", "peppilot"],
+  "repeats": [0],
+  "model_profiles": [null],
+  "limits": {"candidate_evaluations": 32, "validation_calls": 4, "proposal_attempts": 64, "llm_tokens": 80000},
+  "settings": {
+    "scoring_profile": "reference_pose_development", "num_conformers": 4, "max_forcefield_iterations": 250,
+    "llm": {"api_key_env": "PEPPILOT_LLM_API_KEY", "temperature": 0.2, "max_output_tokens": 2048}
+  },
+  "required_modules": ["rdkit", "numpy", "scipy"],
+  "tasks": [
+    {"path": "../data/tasks/cycpep-dev-5xn3.json", "family_id": "SPSB2", "split": "development"},
+    {"path": "../data/tasks/cycpep-dev-2qki.json", "family_id": "complement_C3", "split": "development"},
+    {"path": "../data/tasks/cycpep-dev-4gly.json", "family_id": "urokinase_uPA", "split": "development"},
+    {"path": "../data/tasks/cycpep-dev-3av9.json", "family_id": "HIV1_integrase", "split": "development"},
+    {"path": "../data/tasks/cycpep-dev-3ava.json", "family_id": "HIV1_integrase", "split": "development"},
+    {"path": "../data/tasks/cycpep-dev-3wne.json", "family_id": "HIV1_integrase", "split": "development"}
+  ]
+}

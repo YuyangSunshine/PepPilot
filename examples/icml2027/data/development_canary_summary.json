@@ -1,0 +1,89 @@
+{
+  "scope": "Local CPU execution canary; no LLM/GPU job or independent scientific endpoint",
+  "base_commit": "a1efeb4f7d2b5fa3ad3a3a29d41a616a04495e56",
+  "code_digest": "338ac3dd03ab6e304f5a943c01a6a290f6fba24ed35b81a42988d9598553adae",
+  "configuration": "examples/icml2027/configs/runner.canary.json",
+  "run_count": 4,
+  "num_conformers": 4,
+  "max_forcefield_iterations": 250,
+  "runs": [
+    {
+      "task_id": "cycpep-dev-5xn3",
+      "family_id": "SPSB2",
+      "method": "fixed_strategy",
+      "status": "completed",
+      "execution_status": "completed",
+      "elapsed_seconds": 10.994,
+      "used": {
+        "candidate_evaluations": 4.0,
+        "validation_calls": 1.0,
+        "proposal_attempts": 9.0,
+        "llm_tokens": 0.0
+      },
+      "accounting_complete": true,
+      "recorded_candidates": 5,
+      "submitted_candidates": 2,
+      "verified_success": null
+    },
+    {
+      "task_id": "cycpep-dev-5xn3",
+      "family_id": "SPSB2",
+      "method": "mcts",
+      "status": "completed",
+      "execution_status": "completed",
+      "elapsed_seconds": 10.596,
+      "used": {
+        "candidate_evaluations": 4.0,
+        "validation_calls": 1.0,
+        "proposal_attempts": 9.0,
+        "llm_tokens": 0.0
+      },
+      "accounting_complete": true,
+      "recorded_candidates": 5,
+      "submitted_candidates": 2,
+      "verified_success": null
+    },
+    {
+      "task_id": "cycpep-dev-2qki",
+      "family_id": "complement_C3",
+      "method": "fixed_strategy",
+      "status": "completed",
+      "execution_status": "completed",
+      "elapsed_seconds": 37.127,
+      "used": {
+        "candidate_evaluations": 4.0,
+        "validation_calls": 1.0,
+        "proposal_attempts": 9.0,
+        "llm_tokens": 0.0
+      },
+      "accounting_complete": true,
+      "recorded_candidates": 5,
+      "submitted_candidates": 1,
+      "verified_success": null
+    },
+    {
+      "task_id": "cycpep-dev-2qki",
+      "family_id": "complement_C3",
+      "method": "mcts",
+      "status": "completed",
+      "execution_status": "completed",
+      "elapsed_seconds": 35.716,
+      "used": {
+        "candidate_evaluations": 4.0,
+        "validation_calls": 1.0,
+        "proposal_attempts": 9.0,
+        "llm_tokens": 0.0
+      },
+      "accounting_complete": true,
+      "recorded_candidates": 5,
+      "submitted_candidates": 1,
+      "verified_success": null
+    }
+  ],
+  "notes": [
+    "B4 is smaller than the eight-evaluation batch: both policies use one search batch here. These runs check execution, chemistry preservation and accounting; they do not establish a method advantage.",
+    "Candidate submission means only the configured in-loop checks passed. Receptor contacts are a geometric proxy; pose clash diagnostics are retained. No experimental activity label is assigned.",
+    "Full PepPilot, ReAct and Best-of-N remain blocked until the model/version and endpoint are pinned and credentials are accessible.",
+    "The first implementation canary was rerun after interruption recovery was fixed; this report describes the final frozen code content only."
+  ]
+}

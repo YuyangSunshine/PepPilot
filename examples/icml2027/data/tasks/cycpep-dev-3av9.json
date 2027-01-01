@@ -1,0 +1,73 @@
+{
+  "task_id": "cycpep-dev-3av9",
+  "parent_notation": "cyclo(S-A-K-I-D-N-L-D)",
+  "receptor_path": "../derived/cycpepbenchmark/3av9/receptor.pdb",
+  "objectives": [
+    {
+      "metric": "proxy_reward",
+      "direction": "maximize",
+      "unit": "arbitrary_proxy"
+    }
+  ],
+  "fixed_positions": [],
+  "allowed_edit_types": [
+    "canonical",
+    "d_inversion",
+    "n_methyl",
+    "nnaa"
+  ],
+  "max_edit_depth": 3,
+  "require_noncanonical_edit": true,
+  "required_checks": [
+    "chemical_identity",
+    "task_constraints",
+    "required_modification",
+    "conformer_geometry"
+  ],
+  "batch_size": 8,
+  "max_search_batches": 4,
+  "max_steps": 12,
+  "top_k": 3,
+  "context": {
+    "reference_sdf": "../derived/cycpepbenchmark/3av9/reference.sdf",
+    "reference_complex_path": "../derived/cycpepbenchmark/3av9/complex.pdb",
+    "peptide_chain": "X",
+    "target_chains": [
+      "A",
+      "B"
+    ],
+    "target_name": "HIV-1 integrase LEDGF interface",
+    "source_pdb": "3AV9",
+    "evaluation_profile": "reference_pose_development",
+    "design_goal": "Introduce a supported noncanonical edit while preserving the source topology and plausible target contacts.",
+    "evidence_scope": "Computational development task; no experimental activity label for generated candidates."
+  },
+  "metadata": {
+    "split": "development",
+    "family_id": "HIV1_integrase",
+    "path_base": "task_json_directory",
+    "readiness": "development_geometry_ready",
+    "search_backend_qualified": false,
+    "requires_crosslink_aware_search": false,
+    "production_md_ready": false,
+    "provenance": {
+      "repository": "novonordisk-research/CycPepBenchmark",
+      "commit": "3191b55d5db571b207386f5239b168a869ba6dbc",
+      "source_row": "3av9",
+      "source_smiles_row": "3av9_smiles",
+      "indexed_reference_member": "pdbs/3av9.pdb",
+      "reference_coordinate_type": "observed experimental complex; not a predicted Results structure",
+      "index_url": "https://github.com/novonordisk-research/CycPepBenchmark/blob/3191b55d5db571b207386f5239b168a869ba6dbc/Dataset/data.csv",
+      "pdb_url": "https://www.rcsb.org/structure/3AV9",
+      "source_complex_sha256": "3e6fa37c1d86e83ed542550f2eb5055a113b050831bd77444aa339cb51c6ce5a",
+      "affinity_values_used": false
+    },
+    "chemical_validation_path": "../derived/cycpepbenchmark/3av9/chemical_validation.json",
+    "input_sha256": {
+      "receptor_path": "3e57e179706e8d90e8f94b2a9926f6d43000e84aafe615117536d9e924669de9",
+      "reference_sdf": "399d29494d4d37fad4ffbfff8a876d13c07be366cd3079c0dec112d14abebbc9"
+    },
+    "errors": [],
+    "initial_noncanonical_requirement_met": false
+  }
+}
