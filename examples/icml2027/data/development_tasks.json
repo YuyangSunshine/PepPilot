@@ -1,0 +1,485 @@
+{
+  "schema_version": "peppilot-development-tasks/1.0",
+  "path_base": "task_json_directory",
+  "source_commit": "3191b55d5db571b207386f5239b168a869ba6dbc",
+  "split": "development",
+  "tasks": [
+    {
+      "task_id": "cycpep-dev-5xn3",
+      "parent_notation": "cyclo(R-G-D-I-N-N-N-V)",
+      "receptor_path": "derived/cycpepbenchmark/5xn3/receptor.pdb",
+      "objectives": [
+        {
+          "metric": "proxy_reward",
+          "direction": "maximize",
+          "unit": "arbitrary_proxy"
+        }
+      ],
+      "fixed_positions": [],
+      "allowed_edit_types": [
+        "canonical",
+        "d_inversion",
+        "n_methyl",
+        "nnaa"
+      ],
+      "max_edit_depth": 3,
+      "require_noncanonical_edit": true,
+      "required_checks": [
+        "chemical_identity",
+        "task_constraints",
+        "required_modification",
+        "conformer_geometry"
+      ],
+      "batch_size": 8,
+      "max_search_batches": 4,
+      "max_steps": 12,
+      "top_k": 3,
+      "context": {
+        "reference_sdf": "derived/cycpepbenchmark/5xn3/reference.sdf",
+        "reference_complex_path": "derived/cycpepbenchmark/5xn3/complex.pdb",
+        "peptide_chain": "B",
+        "target_chains": [
+          "A"
+        ],
+        "target_name": "SPSB2 SPRY domain",
+        "source_pdb": "5XN3",
+        "evaluation_profile": "reference_pose_development",
+        "design_goal": "Introduce a supported noncanonical edit while preserving the source topology and plausible target contacts.",
+        "evidence_scope": "Computational development task; no experimental activity label for generated candidates."
+      },
+      "metadata": {
+        "split": "development",
+        "family_id": "SPSB2",
+        "path_base": "task_json_directory",
+        "readiness": "development_geometry_ready",
+        "search_backend_qualified": false,
+        "requires_crosslink_aware_search": false,
+        "production_md_ready": false,
+        "provenance": {
+          "repository": "novonordisk-research/CycPepBenchmark",
+          "commit": "3191b55d5db571b207386f5239b168a869ba6dbc",
+          "source_row": "5xn3",
+          "source_smiles_row": "5xn3_smiles",
+          "indexed_reference_member": "pdbs/5xn3.pdb",
+          "reference_coordinate_type": "observed experimental complex; not a predicted Results structure",
+          "index_url": "https://github.com/novonordisk-research/CycPepBenchmark/blob/3191b55d5db571b207386f5239b168a869ba6dbc/Dataset/data.csv",
+          "pdb_url": "https://www.rcsb.org/structure/5XN3",
+          "source_complex_sha256": "9f631c14bad37242140a7486bd53f698605a5186aade778a0cc4fbdfbf712ee8",
+          "affinity_values_used": false
+        },
+        "chemical_validation_path": "derived/cycpepbenchmark/5xn3/chemical_validation.json",
+        "input_sha256": {
+          "receptor_path": "fa108f305dba9ccc062403a8998782b76e6c0884aea08cec45c699f22a9b2f32",
+          "reference_sdf": "968346bc2e67da89ab478db81de3c00506acc7ffb48b1f1e798d4e27555f5273"
+        },
+        "errors": [],
+        "initial_noncanonical_requirement_met": false
+      }
+    },
+    {
+      "task_id": "cycpep-dev-2qki",
+      "parent_notation": "ac-I-C(1,3)-V-W-Q-D-W-G-A-H-R-C(1,3)-T-nh2",
+      "receptor_path": "derived/cycpepbenchmark/2qki/receptor.pdb",
+      "objectives": [
+        {
+          "metric": "proxy_reward",
+          "direction": "maximize",
+          "unit": "arbitrary_proxy"
+        }
+      ],
+      "fixed_positions": [
+        2,
+        12
+      ],
+      "allowed_edit_types": [
+        "canonical",
+        "d_inversion",
+        "n_methyl",
+        "nnaa"
+      ],
+      "max_edit_depth": 3,
+      "require_noncanonical_edit": true,
+      "required_checks": [
+        "chemical_identity",
+        "task_constraints",
+        "required_modification",
+        "conformer_geometry"
+      ],
+      "batch_size": 8,
+      "max_search_batches": 4,
+      "max_steps": 12,
+      "top_k": 3,
+      "context": {
+        "reference_sdf": "derived/cycpepbenchmark/2qki/reference.sdf",
+        "reference_complex_path": "derived/cycpepbenchmark/2qki/complex.pdb",
+        "peptide_chain": "G",
+        "target_chains": [
+          "A"
+        ],
+        "target_name": "Complement C3c",
+        "source_pdb": "2QKI",
+        "evaluation_profile": "reference_pose_development",
+        "design_goal": "Introduce a supported noncanonical edit while preserving the source topology and plausible target contacts.",
+        "evidence_scope": "Computational development task; no experimental activity label for generated candidates."
+      },
+      "metadata": {
+        "split": "development",
+        "family_id": "complement_C3",
+        "path_base": "task_json_directory",
+        "readiness": "development_geometry_ready",
+        "search_backend_qualified": false,
+        "requires_crosslink_aware_search": true,
+        "production_md_ready": false,
+        "provenance": {
+          "repository": "novonordisk-research/CycPepBenchmark",
+          "commit": "3191b55d5db571b207386f5239b168a869ba6dbc",
+          "source_row": "2qki",
+          "source_smiles_row": null,
+          "indexed_reference_member": "pdbs/2qki.pdb",
+          "reference_coordinate_type": "observed experimental complex; not a predicted Results structure",
+          "index_url": "https://github.com/novonordisk-research/CycPepBenchmark/blob/3191b55d5db571b207386f5239b168a869ba6dbc/Dataset/data.csv",
+          "pdb_url": "https://www.rcsb.org/structure/2QKI",
+          "source_complex_sha256": "d21f6f8265c28022d2249106cfc6f9454874da89bfae2fb9c338898d46e682fe",
+          "affinity_values_used": false
+        },
+        "chemical_validation_path": "derived/cycpepbenchmark/2qki/chemical_validation.json",
+        "input_sha256": {
+          "receptor_path": "0813e08cb473271669ec5639a70336bab07f141f42785699c2983b2553cf12a8",
+          "reference_sdf": "806ce8a6aeadf5523509f06b1fff4b8d72fbdf94c5be59f5ae93e326cda4170e"
+        },
+        "errors": [],
+        "initial_noncanonical_requirement_met": false
+      }
+    },
+    {
+      "task_id": "cycpep-dev-4gly",
+      "parent_notation": "C(1,3)-C(2,3)-L-G-R-G-C(2,3)-E-N-H-R-C(1,3)-L-nh2",
+      "receptor_path": "derived/cycpepbenchmark/4gly/receptor.pdb",
+      "objectives": [
+        {
+          "metric": "proxy_reward",
+          "direction": "maximize",
+          "unit": "arbitrary_proxy"
+        }
+      ],
+      "fixed_positions": [
+        1,
+        2,
+        7,
+        12
+      ],
+      "allowed_edit_types": [
+        "canonical",
+        "d_inversion",
+        "n_methyl",
+        "nnaa"
+      ],
+      "max_edit_depth": 3,
+      "require_noncanonical_edit": true,
+      "required_checks": [
+        "chemical_identity",
+        "task_constraints",
+        "required_modification",
+        "conformer_geometry"
+      ],
+      "batch_size": 8,
+      "max_search_batches": 4,
+      "max_steps": 12,
+      "top_k": 3,
+      "context": {
+        "reference_sdf": "derived/cycpepbenchmark/4gly/reference.sdf",
+        "reference_complex_path": "derived/cycpepbenchmark/4gly/complex.pdb",
+        "peptide_chain": "B",
+        "target_chains": [
+          "A"
+        ],
+        "target_name": "Urokinase-type plasminogen activator",
+        "source_pdb": "4GLY",
+        "evaluation_profile": "reference_pose_development",
+        "design_goal": "Introduce a supported noncanonical edit while preserving the source topology and plausible target contacts.",
+        "evidence_scope": "Computational development task; no experimental activity label for generated candidates."
+      },
+      "metadata": {
+        "split": "development",
+        "family_id": "urokinase_uPA",
+        "path_base": "task_json_directory",
+        "readiness": "development_geometry_ready",
+        "search_backend_qualified": false,
+        "requires_crosslink_aware_search": true,
+        "production_md_ready": false,
+        "provenance": {
+          "repository": "novonordisk-research/CycPepBenchmark",
+          "commit": "3191b55d5db571b207386f5239b168a869ba6dbc",
+          "source_row": "4gly",
+          "source_smiles_row": null,
+          "indexed_reference_member": "pdbs/4gly.pdb",
+          "reference_coordinate_type": "observed experimental complex; not a predicted Results structure",
+          "index_url": "https://github.com/novonordisk-research/CycPepBenchmark/blob/3191b55d5db571b207386f5239b168a869ba6dbc/Dataset/data.csv",
+          "pdb_url": "https://www.rcsb.org/structure/4GLY",
+          "source_complex_sha256": "4c4704669ef33e6b6d1830c2e98528d6c01fd1743d524a5769f1800abb9a31c9",
+          "affinity_values_used": false
+        },
+        "chemical_validation_path": "derived/cycpepbenchmark/4gly/chemical_validation.json",
+        "input_sha256": {
+          "receptor_path": "4e2b2b0c5df53e49ae23ca98c8d019f0be2c89d3c44a1767fa4148842a9fc327",
+          "reference_sdf": "d8cc10f8bf46f2a4b526a329e9f746cc069dba5329413566f5a755f8b6df6faa"
+        },
+        "errors": [],
+        "initial_noncanonical_requirement_met": false
+      }
+    },
+    {
+      "task_id": "cycpep-dev-3av9",
+      "parent_notation": "cyclo(S-A-K-I-D-N-L-D)",
+      "receptor_path": "derived/cycpepbenchmark/3av9/receptor.pdb",
+      "objectives": [
+        {
+          "metric": "proxy_reward",
+          "direction": "maximize",
+          "unit": "arbitrary_proxy"
+        }
+      ],
+      "fixed_positions": [],
+      "allowed_edit_types": [
+        "canonical",
+        "d_inversion",
+        "n_methyl",
+        "nnaa"
+      ],
+      "max_edit_depth": 3,
+      "require_noncanonical_edit": true,
+      "required_checks": [
+        "chemical_identity",
+        "task_constraints",
+        "required_modification",
+        "conformer_geometry"
+      ],
+      "batch_size": 8,
+      "max_search_batches": 4,
+      "max_steps": 12,
+      "top_k": 3,
+      "context": {
+        "reference_sdf": "derived/cycpepbenchmark/3av9/reference.sdf",
+        "reference_complex_path": "derived/cycpepbenchmark/3av9/complex.pdb",
+        "peptide_chain": "X",
+        "target_chains": [
+          "A",
+          "B"
+        ],
+        "target_name": "HIV-1 integrase LEDGF interface",
+        "source_pdb": "3AV9",
+        "evaluation_profile": "reference_pose_development",
+        "design_goal": "Introduce a supported noncanonical edit while preserving the source topology and plausible target contacts.",
+        "evidence_scope": "Computational development task; no experimental activity label for generated candidates."
+      },
+      "metadata": {
+        "split": "development",
+        "family_id": "HIV1_integrase",
+        "path_base": "task_json_directory",
+        "readiness": "development_geometry_ready",
+        "search_backend_qualified": false,
+        "requires_crosslink_aware_search": false,
+        "production_md_ready": false,
+        "provenance": {
+          "repository": "novonordisk-research/CycPepBenchmark",
+          "commit": "3191b55d5db571b207386f5239b168a869ba6dbc",
+          "source_row": "3av9",
+          "source_smiles_row": "3av9_smiles",
+          "indexed_reference_member": "pdbs/3av9.pdb",
+          "reference_coordinate_type": "observed experimental complex; not a predicted Results structure",
+          "index_url": "https://github.com/novonordisk-research/CycPepBenchmark/blob/3191b55d5db571b207386f5239b168a869ba6dbc/Dataset/data.csv",
+          "pdb_url": "https://www.rcsb.org/structure/3AV9",
+          "source_complex_sha256": "3e6fa37c1d86e83ed542550f2eb5055a113b050831bd77444aa339cb51c6ce5a",
+          "affinity_values_used": false
+        },
+        "chemical_validation_path": "derived/cycpepbenchmark/3av9/chemical_validation.json",
+        "input_sha256": {
+          "receptor_path": "3e57e179706e8d90e8f94b2a9926f6d43000e84aafe615117536d9e924669de9",
+          "reference_sdf": "399d29494d4d37fad4ffbfff8a876d13c07be366cd3079c0dec112d14abebbc9"
+        },
+        "errors": [],
+        "initial_noncanonical_requirement_met": false
+      }
+    },
+    {
+      "task_id": "cycpep-dev-3ava",
+      "parent_notation": "cyclo(A-L-K-I-D-N-L-D)",
+      "receptor_path": "derived/cycpepbenchmark/3ava/receptor.pdb",
+      "objectives": [
+        {
+          "metric": "proxy_reward",
+          "direction": "maximize",
+          "unit": "arbitrary_proxy"
+        }
+      ],
+      "fixed_positions": [],
+      "allowed_edit_types": [
+        "canonical",
+        "d_inversion",
+        "n_methyl",
+        "nnaa"
+      ],
+      "max_edit_depth": 3,
+      "require_noncanonical_edit": true,
+      "required_checks": [
+        "chemical_identity",
+        "task_constraints",
+        "required_modification",
+        "conformer_geometry"
+      ],
+      "batch_size": 8,
+      "max_search_batches": 4,
+      "max_steps": 12,
+      "top_k": 3,
+      "context": {
+        "reference_sdf": "derived/cycpepbenchmark/3ava/reference.sdf",
+        "reference_complex_path": "derived/cycpepbenchmark/3ava/complex.pdb",
+        "peptide_chain": "X",
+        "target_chains": [
+          "A",
+          "B"
+        ],
+        "target_name": "HIV-1 integrase LEDGF interface",
+        "source_pdb": "3AVA",
+        "evaluation_profile": "reference_pose_development",
+        "design_goal": "Introduce a supported noncanonical edit while preserving the source topology and plausible target contacts.",
+        "evidence_scope": "Computational development task; no experimental activity label for generated candidates."
+      },
+      "metadata": {
+        "split": "development",
+        "family_id": "HIV1_integrase",
+        "path_base": "task_json_directory",
+        "readiness": "development_geometry_ready",
+        "search_backend_qualified": false,
+        "requires_crosslink_aware_search": false,
+        "production_md_ready": false,
+        "provenance": {
+          "repository": "novonordisk-research/CycPepBenchmark",
+          "commit": "3191b55d5db571b207386f5239b168a869ba6dbc",
+          "source_row": "3ava",
+          "source_smiles_row": "3ava_smiles",
+          "indexed_reference_member": "pdbs/3ava.pdb",
+          "reference_coordinate_type": "observed experimental complex; not a predicted Results structure",
+          "index_url": "https://github.com/novonordisk-research/CycPepBenchmark/blob/3191b55d5db571b207386f5239b168a869ba6dbc/Dataset/data.csv",
+          "pdb_url": "https://www.rcsb.org/structure/3AVA",
+          "source_complex_sha256": "6beb8cc350bbd01e765770d44080bdd6357921beba13bd02fd44b72d30685e41",
+          "affinity_values_used": false
+        },
+        "chemical_validation_path": "derived/cycpepbenchmark/3ava/chemical_validation.json",
+        "input_sha256": {
+          "receptor_path": "79d95fbe66a6bfb3b596025362c3822ea854f36838de53dd074eb92cdd0d54d1",
+          "reference_sdf": "7b085b84d36587de774e3974ae826d23d94ba2fa0ab96f05b44ebf9af7f9d276"
+        },
+        "errors": [],
+        "initial_noncanonical_requirement_met": false
+      }
+    },
+    {
+      "task_id": "cycpep-dev-3wne",
+      "parent_notation": "cyclo(P-K-I-D-N-G)",
+      "receptor_path": "derived/cycpepbenchmark/3wne/receptor.pdb",
+      "objectives": [
+        {
+          "metric": "proxy_reward",
+          "direction": "maximize",
+          "unit": "arbitrary_proxy"
+        }
+      ],
+      "fixed_positions": [],
+      "allowed_edit_types": [
+        "canonical",
+        "d_inversion",
+        "n_methyl",
+        "nnaa"
+      ],
+      "max_edit_depth": 3,
+      "require_noncanonical_edit": true,
+      "required_checks": [
+        "chemical_identity",
+        "task_constraints",
+        "required_modification",
+        "conformer_geometry"
+      ],
+      "batch_size": 8,
+      "max_search_batches": 4,
+      "max_steps": 12,
+      "top_k": 3,
+      "context": {
+        "reference_sdf": "derived/cycpepbenchmark/3wne/reference.sdf",
+        "reference_complex_path": "derived/cycpepbenchmark/3wne/complex.pdb",
+        "peptide_chain": "C",
+        "target_chains": [
+          "A",
+          "B"
+        ],
+        "target_name": "HIV-1 integrase LEDGF interface",
+        "source_pdb": "3WNE",
+        "evaluation_profile": "reference_pose_development",
+        "design_goal": "Introduce a supported noncanonical edit while preserving the source topology and plausible target contacts.",
+        "evidence_scope": "Computational development task; no experimental activity label for generated candidates."
+      },
+      "metadata": {
+        "split": "development",
+        "family_id": "HIV1_integrase",
+        "path_base": "task_json_directory",
+        "readiness": "development_geometry_ready",
+        "search_backend_qualified": false,
+        "requires_crosslink_aware_search": false,
+        "production_md_ready": false,
+        "provenance": {
+          "repository": "novonordisk-research/CycPepBenchmark",
+          "commit": "3191b55d5db571b207386f5239b168a869ba6dbc",
+          "source_row": "3wne",
+          "source_smiles_row": "3wne_smiles",
+          "indexed_reference_member": "pdbs/3wne.pdb",
+          "reference_coordinate_type": "observed experimental complex; not a predicted Results structure",
+          "index_url": "https://github.com/novonordisk-research/CycPepBenchmark/blob/3191b55d5db571b207386f5239b168a869ba6dbc/Dataset/data.csv",
+          "pdb_url": "https://www.rcsb.org/structure/3WNE",
+          "source_complex_sha256": "940c2a6aeb29ef1dfa3baa929d9985c61a4ccb4276b499057874a9b51438e821",
+          "affinity_values_used": false
+        },
+        "chemical_validation_path": "derived/cycpepbenchmark/3wne/chemical_validation.json",
+        "input_sha256": {
+          "receptor_path": "db17a53672b3d7020ba39613589e70c021074c243b5c10ee097f79b1fbfdb735",
+          "reference_sdf": "e9af01ff3e28ab17b56242dd7d5ca9e9fab772edc543f1954c7774c3cb19cca4"
+        },
+        "errors": [],
+        "initial_noncanonical_requirement_met": false
+      }
+    }
+  ],
+  "test_tasks": [],
+  "test_status": "not_yet_curated_or_frozen",
+  "task_files": [
+    {
+      "path": "tasks/cycpep-dev-5xn3.json",
+      "family_id": "SPSB2",
+      "split": "development"
+    },
+    {
+      "path": "tasks/cycpep-dev-2qki.json",
+      "family_id": "complement_C3",
+      "split": "development"
+    },
+    {
+      "path": "tasks/cycpep-dev-4gly.json",
+      "family_id": "urokinase_uPA",
+      "split": "development"
+    },
+    {
+      "path": "tasks/cycpep-dev-3av9.json",
+      "family_id": "HIV1_integrase",
+      "split": "development"
+    },
+    {
+      "path": "tasks/cycpep-dev-3ava.json",
+      "family_id": "HIV1_integrase",
+      "split": "development"
+    },
+    {
+      "path": "tasks/cycpep-dev-3wne.json",
+      "family_id": "HIV1_integrase",
+      "split": "development"
+    }
+  ]
+}

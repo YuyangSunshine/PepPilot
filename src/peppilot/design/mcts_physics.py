@@ -51,6 +51,10 @@ SUPPORTED_ROLLOUT_MODES = ("heuristic", "rdkit_3d", "chameleonic_3d", "pocket_do
 SUPPORTED_SELECTION_POLICIES = ("puct", "ucb1")
 
 
+class SearchBudgetExhausted(RuntimeError):
+    """An external evaluator or proposer has no remaining execution budget."""
+
+
 def _clamp01(val: float) -> float:
     return max(0.0, min(1.0, float(val)))
 
@@ -121,6 +125,7 @@ def evaluate_rdkit_3d_physics(
     seed: int = 42,
     num_conformers: int = 4,
     max_iters: int = 250,
+    sdf_path: str | Path | None = None,
 ) -> dict[str, Any]:
     """Run ETKDGv3 + MMFF94s 3D conformer physics evaluation with IMHB, clash & omega checks."""
     from rdkit import Chem
@@ -310,15 +315,27 @@ def evaluate_rdkit_3d_physics(
     # Pick lowest-energy geometry-valid conformer if one exists, else lowest-energy conformer
     best_valid: dict[str, Any] | None = None
     best_any: dict[str, Any] | None = None
+    selected_cid = conf_energies[0][1]
     for energy, cid in conf_energies:
         inspected = _inspect_conformer(cid, energy)
         if best_any is None:
             best_any = inspected
         if inspected["geometry_valid"]:
             best_valid = inspected
+            selected_cid = cid
             break
     assert best_any is not None
-    return best_valid or best_any
+    result = best_valid or best_any
+    if sdf_path is not None:
+        destination = Path(sdf_path)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        writer = Chem.SDWriter(str(destination))
+        try:
+            writer.write(mol_h, confId=selected_cid)
+        finally:
+            writer.close()
+        result = {**result, "sdf_path": str(destination), "sampled_conformers": len(cids)}
+    return result
 
 
 # ---------------------------------------------------------------------------
@@ -852,8 +869,20 @@ def run_physics_mcts_macrocycle_optimization(
     gp_uncertainty_weight: float = 0.15,
     max_mw: float | None = None,
     max_abs_charge: int | None = None,
+    max_evaluations: int | None = None,
+    evaluation_cache: dict[str, dict[str, Any]] | None = None,
+    evaluation_fn: Callable[[CompiledPeptide], dict[str, Any]] | None = None,
+    proposal_fn: Callable[..., tuple[list[tuple[CompiledPeptide, str]], int]] | None = None,
 ) -> dict[str, Any]:
-    """Run PUCT/UCB1 Physics-Rollout MCTS with batched parallel evaluation & transposition caching."""
+    """Run PUCT/UCB1 search, optionally bounded at the actual evaluation entry.
+
+    ``max_evaluations`` includes an uncached root. Reused observations cost no
+    additional evaluations. A supplied cache must belong to one fixed evaluator,
+    receptor, objective profile and random seed; the caller owns that scope.
+    ``evaluation_fn`` has the same result contract as the native evaluator:
+    reward, gp_uncertainty, developability and physics_metrics. Callbacks may
+    raise SearchBudgetExhausted to return already evaluated observations.
+    """
     mode = rollout_mode.strip().lower()
     if mode not in SUPPORTED_ROLLOUT_MODES:
         raise ValueError(f"Unsupported rollout_mode {rollout_mode!r}. Supported: {SUPPORTED_ROLLOUT_MODES}")
@@ -864,6 +893,8 @@ def run_physics_mcts_macrocycle_optimization(
         raise ValueError("batch_size must be >= 1.")
     if max_workers < 1:
         raise ValueError("max_workers must be >= 1.")
+    if max_evaluations is not None and (type(max_evaluations) is not int or max_evaluations < 0):
+        raise ValueError("max_evaluations must be a non-negative integer or None.")
 
     if mode == "pocket_docking" and not receptor_path:
         raise ValueError("rollout_mode='pocket_docking' requires receptor_path.")
@@ -906,6 +937,14 @@ def run_physics_mcts_macrocycle_optimization(
     work_dir.mkdir(parents=True, exist_ok=True)
 
     def _evaluate_compiled(comp: CompiledPeptide) -> dict[str, Any]:
+        if evaluation_fn is not None:
+            result = evaluation_fn(comp)
+            for key in ("reward", "gp_uncertainty", "developability", "physics_metrics"):
+                if key not in result:
+                    raise ValueError(f"External evaluator omitted {key}")
+            if not math.isfinite(float(result["reward"])):
+                raise ValueError("External evaluator returned a non-finite reward")
+            return result
         if mode == "heuristic":
             rew, dev = _heuristic_reward(comp)
             return {"reward": rew, "gp_uncertainty": 0.0, "developability": dev, "physics_metrics": {}}
@@ -1005,15 +1044,23 @@ def run_physics_mcts_macrocycle_optimization(
 
     try:
         t0 = time.perf_counter()
-        eval_cache: dict[str, dict[str, Any]] = {}
+        eval_cache: dict[str, dict[str, Any]] = evaluation_cache if evaluation_cache is not None else {}
         compiled_cache: dict[str, CompiledPeptide] = {root_comp.chemical_hash: root_comp}
         cache_hits = 0
         pruned_invalid_count = 0
         total_evaluations = 0
 
-        root_eval = _evaluate_compiled(root_comp)
-        eval_cache[root_comp.chemical_hash] = root_eval
-        total_evaluations += 1
+        observed_hashes: list[str] = [root_comp.chemical_hash]
+        stop_reason = "iteration_limit"
+        if root_comp.chemical_hash in eval_cache:
+            root_eval = eval_cache[root_comp.chemical_hash]
+            cache_hits += 1
+        else:
+            if max_evaluations == 0:
+                raise SearchBudgetExhausted("No evaluation budget remains for the uncached root")
+            root_eval = _evaluate_compiled(root_comp)
+            eval_cache[root_comp.chemical_hash] = root_eval
+            total_evaluations += 1
         root_r = float(root_eval["reward"])
 
         root = _PhysicsMCTSNode(
@@ -1051,7 +1098,8 @@ def run_physics_mcts_macrocycle_optimization(
             if node.depth < max_depth and not node.expanded:
                 node.expanded = True
                 parent_comp = compiled_cache[node.chemical_hash]
-                proposals, n_pruned = _propose_valid_neighbors(
+                propose = proposal_fn or _propose_valid_neighbors
+                proposals, n_pruned = propose(
                     parent_comp,
                     mutable_pos=mutable_pos,
                     rng=rng,
@@ -1088,13 +1136,22 @@ def run_physics_mcts_macrocycle_optimization(
         executor = ThreadPoolExecutor(max_workers=max_workers) if max_workers > 1 else None
         try:
             while completed_iters < budget_iters:
+                if max_evaluations is not None and total_evaluations >= max_evaluations:
+                    stop_reason = "evaluation_limit"
+                    break
                 wave_n = min(batch_size, budget_iters - completed_iters)
                 wave_nodes: list[_PhysicsMCTSNode] = []
                 for _ in range(wave_n):
-                    leaf = _select_and_expand_one()
+                    try:
+                        leaf = _select_and_expand_one()
+                    except SearchBudgetExhausted:
+                        stop_reason = "external_budget_limit"
+                        break
                     if wave_n > 1:
                         _apply_virtual_loss(leaf, +1)
                     wave_nodes.append(leaf)
+                if not wave_nodes:
+                    break
 
                 # Deduplicate uncached leaves within the wave for parallel evaluation
                 to_eval_hashes: list[str] = []
@@ -1107,11 +1164,19 @@ def run_physics_mcts_macrocycle_optimization(
                         to_eval_hashes.append(leaf.chemical_hash)
 
                 if to_eval_hashes:
-                    if executor is not None and len(to_eval_hashes) > 1:
+                    if max_evaluations is not None:
+                        to_eval_hashes = to_eval_hashes[:max(0, max_evaluations - total_evaluations)]
+                    if executor is not None and len(to_eval_hashes) > 1 and evaluation_fn is None:
                         futs = [executor.submit(_evaluate_compiled, compiled_cache[h]) for h in to_eval_hashes]
                         wave_results = [f.result() for f in futs]
                     else:
-                        wave_results = [_evaluate_compiled(compiled_cache[h]) for h in to_eval_hashes]
+                        wave_results = []
+                        for chash in to_eval_hashes:
+                            try:
+                                wave_results.append(_evaluate_compiled(compiled_cache[chash]))
+                            except SearchBudgetExhausted:
+                                stop_reason = "external_budget_limit"
+                                break
                     for chash, res in zip(to_eval_hashes, wave_results):
                         eval_cache[chash] = res
                         total_evaluations += 1
@@ -1120,6 +1185,10 @@ def run_physics_mcts_macrocycle_optimization(
                 for leaf in wave_nodes:
                     if wave_n > 1:
                         _apply_virtual_loss(leaf, -1)
+                    if leaf.chemical_hash not in eval_cache:
+                        continue
+                    if leaf.chemical_hash not in observed_hashes:
+                        observed_hashes.append(leaf.chemical_hash)
                     res = eval_cache[leaf.chemical_hash]
                     rew = float(res["reward"])
                     leaf.gp_uncertainty = float(res["gp_uncertainty"])
@@ -1150,7 +1219,9 @@ def run_physics_mcts_macrocycle_optimization(
                         cur.total_reward += rew
                         cur = cur.parent
 
-                completed_iters += wave_n
+                completed_iters += len(wave_nodes)
+                if stop_reason == "external_budget_limit":
+                    break
         finally:
             if executor is not None:
                 executor.shutdown(wait=True)
@@ -1168,6 +1239,9 @@ def run_physics_mcts_macrocycle_optimization(
             "selection_policy": policy,
             "active_evaluators": active_evaluators,
             "mcts_iterations": budget_iters,
+            "completed_iterations": completed_iters,
+            "stop_reason": stop_reason,
+            "max_evaluations": max_evaluations,
             "max_combinatorial_depth": max_depth,
             "batch_size": batch_size,
             "max_workers": max_workers,
@@ -1177,6 +1251,15 @@ def run_physics_mcts_macrocycle_optimization(
             "wall_time_sec": elapsed_sec,
             "unique_valid_states_explored": len(best_archive),
             "top_combinatorial_candidates": ranked,
+            "evaluation_records": [
+                {
+                    "canonical_biln": compiled_cache[h].canonical_biln,
+                    "chemical_hash": h,
+                    "is_search_root": h == root_comp.chemical_hash,
+                    **eval_cache[h],
+                }
+                for h in observed_hashes
+            ],
         }
     finally:
         if temp_ctx is not None:

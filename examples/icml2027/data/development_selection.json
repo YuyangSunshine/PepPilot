@@ -1,0 +1,19 @@
+{
+  "schema_version": "peppilot-development-selection/1.0",
+  "source_repository": "novonordisk-research/CycPepBenchmark",
+  "source_commit": "3191b55d5db571b207386f5239b168a869ba6dbc",
+  "purpose": "Development and execution qualification only; these are not blinded test tasks.",
+  "development_candidates": [
+    {"source_row": "5xn3", "family_id": "SPSB2", "target_name": "SPSB2 SPRY domain"},
+    {"source_row": "2qki", "family_id": "complement_C3", "target_name": "Complement C3c"},
+    {"source_row": "4gly", "family_id": "urokinase_uPA", "target_name": "Urokinase-type plasminogen activator"},
+    {"source_row": "3av9", "family_id": "HIV1_integrase", "target_name": "HIV-1 integrase LEDGF interface"},
+    {"source_row": "3ava", "family_id": "HIV1_integrase", "target_name": "HIV-1 integrase LEDGF interface"},
+    {"source_row": "3wne", "family_id": "HIV1_integrase", "target_name": "HIV-1 integrase LEDGF interface"}
+  ],
+  "audit_exclusions": [
+    {"source_row": "4x1n", "reason": "Source FASTA omits a covalently attached MRZ sidechain component; do not substitute canonical Ala."},
+    {"source_row": "4x1q", "reason": "Observed free-terminal structure lacks one atom relative to the compiled graph; no automatic terminal repair is admitted in this source qualification."},
+    {"source_row": "3zgc", "reason": "Author-selected receptor chain A omits nearby chain B atoms within 4.5 A of the ligand; biological assembly/chain policy needs review."}
+  ]
+}

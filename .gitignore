@@ -4,6 +4,7 @@ __pycache__/
 .tmp/
 .ruff_cache/
 .venv/
+.venv-experiments/
 .env
 !.env.example
 dist/

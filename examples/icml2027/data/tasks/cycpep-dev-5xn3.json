@@ -1,0 +1,72 @@
+{
+  "task_id": "cycpep-dev-5xn3",
+  "parent_notation": "cyclo(R-G-D-I-N-N-N-V)",
+  "receptor_path": "../derived/cycpepbenchmark/5xn3/receptor.pdb",
+  "objectives": [
+    {
+      "metric": "proxy_reward",
+      "direction": "maximize",
+      "unit": "arbitrary_proxy"
+    }
+  ],
+  "fixed_positions": [],
+  "allowed_edit_types": [
+    "canonical",
+    "d_inversion",
+    "n_methyl",
+    "nnaa"
+  ],
+  "max_edit_depth": 3,
+  "require_noncanonical_edit": true,
+  "required_checks": [
+    "chemical_identity",
+    "task_constraints",
+    "required_modification",
+    "conformer_geometry"
+  ],
+  "batch_size": 8,
+  "max_search_batches": 4,
+  "max_steps": 12,
+  "top_k": 3,
+  "context": {
+    "reference_sdf": "../derived/cycpepbenchmark/5xn3/reference.sdf",
+    "reference_complex_path": "../derived/cycpepbenchmark/5xn3/complex.pdb",
+    "peptide_chain": "B",
+    "target_chains": [
+      "A"
+    ],
+    "target_name": "SPSB2 SPRY domain",
+    "source_pdb": "5XN3",
+    "evaluation_profile": "reference_pose_development",
+    "design_goal": "Introduce a supported noncanonical edit while preserving the source topology and plausible target contacts.",
+    "evidence_scope": "Computational development task; no experimental activity label for generated candidates."
+  },
+  "metadata": {
+    "split": "development",
+    "family_id": "SPSB2",
+    "path_base": "task_json_directory",
+    "readiness": "development_geometry_ready",
+    "search_backend_qualified": false,
+    "requires_crosslink_aware_search": false,
+    "production_md_ready": false,
+    "provenance": {
+      "repository": "novonordisk-research/CycPepBenchmark",
+      "commit": "3191b55d5db571b207386f5239b168a869ba6dbc",
+      "source_row": "5xn3",
+      "source_smiles_row": "5xn3_smiles",
+      "indexed_reference_member": "pdbs/5xn3.pdb",
+      "reference_coordinate_type": "observed experimental complex; not a predicted Results structure",
+      "index_url": "https://github.com/novonordisk-research/CycPepBenchmark/blob/3191b55d5db571b207386f5239b168a869ba6dbc/Dataset/data.csv",
+      "pdb_url": "https://www.rcsb.org/structure/5XN3",
+      "source_complex_sha256": "9f631c14bad37242140a7486bd53f698605a5186aade778a0cc4fbdfbf712ee8",
+      "affinity_values_used": false
+    },
+    "chemical_validation_path": "../derived/cycpepbenchmark/5xn3/chemical_validation.json",
+    "input_sha256": {
+      "receptor_path": "fa108f305dba9ccc062403a8998782b76e6c0884aea08cec45c699f22a9b2f32",
+      "reference_sdf": "968346bc2e67da89ab478db81de3c00506acc7ffb48b1f1e798d4e27555f5273"
+    },
+    "errors": [],
+    "initial_noncanonical_requirement_met": false
+  }
+}

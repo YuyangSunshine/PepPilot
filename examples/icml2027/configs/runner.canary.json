@@ -1,0 +1,15 @@
+{
+  "experiment_id": "peppilot-real-structure-canary-v1",
+  "mode": "development",
+  "protocol": {"id": "reference-pose-development-canary-v1", "frozen": false},
+  "methods": ["fixed_strategy", "mcts"],
+  "repeats": [0],
+  "model_profiles": [null],
+  "limits": {"candidate_evaluations": 4, "validation_calls": 1, "proposal_attempts": 32, "llm_tokens": 80000},
+  "settings": {"scoring_profile": "reference_pose_development", "num_conformers": 4, "max_forcefield_iterations": 250},
+  "required_modules": ["rdkit", "numpy", "scipy"],
+  "tasks": [
+    {"path": "../data/tasks/cycpep-dev-5xn3.json", "family_id": "SPSB2", "split": "development"},
+    {"path": "../data/tasks/cycpep-dev-2qki.json", "family_id": "complement_C3", "split": "development"}
+  ]
+}
