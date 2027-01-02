@@ -1,0 +1,169 @@
+{
+  "nominal_cyclization": {
+    "locator": "Table 1, 7 distinct analyte/charge assignments",
+    "notation": "cyclo(R-G-D-dF-K)",
+    "pass_count": 7,
+    "results": [
+      {
+        "charge": 1,
+        "difference_da": 0.33073580262100677,
+        "label": "open_head_to_tail_1_5",
+        "mass_only_candidate_ions_at_1da": [
+          {
+            "charge": 1,
+            "label": "open_head_to_tail_1_5"
+          }
+        ],
+        "predicted_mz": 622.330735802621,
+        "reported_mz": 622,
+        "reported_retention_min": 4.6,
+        "within_1da_nominal_label": true
+      },
+      {
+        "charge": 2,
+        "difference_da": 0.6690061346210427,
+        "label": "open_head_to_tail_1_5",
+        "mass_only_candidate_ions_at_1da": [
+          {
+            "charge": 2,
+            "label": "open_head_to_tail_1_5"
+          }
+        ],
+        "predicted_mz": 311.66900613462104,
+        "reported_mz": 311,
+        "reported_retention_min": 4.6,
+        "within_1da_nominal_label": true
+      },
+      {
+        "charge": 1,
+        "difference_da": 0.3201711186209195,
+        "label": "target",
+        "mass_only_candidate_ions_at_1da": [
+          {
+            "charge": 1,
+            "label": "target"
+          },
+          {
+            "charge": 2,
+            "label": "cyclic_homodimer_formula"
+          }
+        ],
+        "predicted_mz": 604.3201711186209,
+        "reported_mz": 604,
+        "reported_retention_min": 4.9,
+        "within_1da_nominal_label": true
+      },
+      {
+        "charge": 2,
+        "difference_da": 0.6637237926209991,
+        "label": "target",
+        "mass_only_candidate_ions_at_1da": [
+          {
+            "charge": 2,
+            "label": "target"
+          },
+          {
+            "charge": 4,
+            "label": "cyclic_homodimer_formula"
+          }
+        ],
+        "predicted_mz": 302.663723792621,
+        "reported_mz": 302,
+        "reported_retention_min": 4.9,
+        "within_1da_nominal_label": true
+      },
+      {
+        "charge": 2,
+        "difference_da": 0.3201711186209195,
+        "label": "cyclic_homodimer_formula",
+        "mass_only_candidate_ions_at_1da": [
+          {
+            "charge": 1,
+            "label": "target"
+          },
+          {
+            "charge": 2,
+            "label": "cyclic_homodimer_formula"
+          }
+        ],
+        "predicted_mz": 604.3201711186209,
+        "reported_mz": 604,
+        "reported_retention_min": 5.1,
+        "within_1da_nominal_label": true
+      },
+      {
+        "charge": 3,
+        "difference_da": 0.21587290128763925,
+        "label": "cyclic_homodimer_formula",
+        "mass_only_candidate_ions_at_1da": [
+          {
+            "charge": 3,
+            "label": "cyclic_homodimer_formula"
+          }
+        ],
+        "predicted_mz": 403.21587290128764,
+        "reported_mz": 403,
+        "reported_retention_min": 5.1,
+        "within_1da_nominal_label": true
+      },
+      {
+        "charge": 4,
+        "difference_da": 0.6637237926209991,
+        "label": "cyclic_homodimer_formula",
+        "mass_only_candidate_ions_at_1da": [
+          {
+            "charge": 2,
+            "label": "target"
+          },
+          {
+            "charge": 4,
+            "label": "cyclic_homodimer_formula"
+          }
+        ],
+        "predicted_mz": 302.663723792621,
+        "reported_mz": 302,
+        "reported_retention_min": 5.1,
+        "within_1da_nominal_label": true
+      }
+    ],
+    "source": "https://doi.org/10.4067/s0717-97072024000106038"
+  },
+  "observed_oxidation": {
+    "locator": "Figure 3 a-c; panel b figure label +2H, caption typo +H",
+    "pass_count": 3,
+    "results": [
+      {
+        "charge": 2,
+        "difference_da": 0.005398526620979283,
+        "intact_identity_confirmed": false,
+        "notation": "MQIFVKTLTGK",
+        "predicted_mz": 641.365398526621,
+        "reported_mz": 641.36,
+        "reported_retention_min": 18.11,
+        "within_10ppm_of_reported_two_decimal_value": true
+      },
+      {
+        "charge": 2,
+        "difference_da": -0.002525283378986387,
+        "intact_identity_confirmed": false,
+        "notation": "MQIFVK",
+        "predicted_mz": 391.21747471662104,
+        "reported_mz": 391.22,
+        "reported_retention_min": 21.27,
+        "within_10ppm_of_reported_two_decimal_value": true
+      },
+      {
+        "charge": 2,
+        "difference_da": -0.0015624953790620566,
+        "intact_identity_confirmed": false,
+        "notation": "MQIFVKTLTGKTITLE",
+        "predicted_mz": 920.0184375046209,
+        "reported_mz": 920.02,
+        "reported_retention_min": 26.58,
+        "within_10ppm_of_reported_two_decimal_value": true
+      }
+    ],
+    "source": "https://doi.org/10.1371/journal.pone.0116606.g003"
+  },
+  "scope": "Published experimental labels only, no raw spectra or intensities; agreement is not structural proof or conversion."
+}

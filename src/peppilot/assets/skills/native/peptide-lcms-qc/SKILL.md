@@ -23,11 +23,22 @@ entry point does not import scientific dependencies. Example:
 ```
 
 Input is JSON on stdin or via `--input`; alternatively pass `peak_csv` for a
-local centroid file with exactly `mz,intensity`. Specify `spectrum_type`
+local centroid file with `mz,intensity` and optional `charge` (empty means
+unknown). JSON peaks may likewise include an integer charge from 1 to 12.
+A supplied charge filters the modeled ions; the skill does not infer charge.
+An independently assigned MS2 precursor charge can be supplied separately
+as `precursor_charge` alongside `precursor_mz`.
+Specify `spectrum_type`
 explicitly. MS2 fragment annotation is limited to uncapped unmodified linear
 canonical peptides. MS2 product ions never contribute to intact analyte
 evidence. Mass estimates from permanent sulfonium ions preserve intrinsic charge.
 Alternative formulas and isotopic overlaps are candidate matches only.
+The finite Phase 2 library includes individual oxidation, retained-protection
+composition and simple homodimer hypotheses, constrained by graph connectivity.
+Formula/charge/isotope groups expose isobaric labels, and the evidence ledger
+separates unique and ambiguous positive monoisotopic observations.
+Monomer and dimer can have indistinguishable m/z at different charge states.
+Neither group uniqueness nor charge establishes site identity or covalent topology.
 The matched-signal fraction is descriptive, never a quantitative conversion.
 
 See [the validation documentation](../../../examples/lcms_qc/README.md)

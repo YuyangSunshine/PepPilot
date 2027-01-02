@@ -27,6 +27,12 @@ def main():
                         "pH": 7.4,
                         "spectrum_type": "ms1",
                         "precursor_mz": None,
+                        "precursor_charge": None,
+                    },
+                    "peak_schema": {
+                        "mz": "positive number",
+                        "intensity": "nonnegative number",
+                        "optional_charge": "integer 1..12 (independently assigned)",
                     },
                     "outputs": [
                         "target",
@@ -56,6 +62,7 @@ def main():
             "pH",
             "spectrum_type",
             "precursor_mz",
+            "precursor_charge",
         }
         if (
             not isinstance(payload, dict)

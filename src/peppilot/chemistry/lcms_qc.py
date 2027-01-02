@@ -54,6 +54,7 @@ class Species:
     atoms: tuple[tuple[str, int], ...]
     fixed_charge: int = 0
     kind: str = "target"
+    molecule_count: int = 1
 
     @property
     def composition(self) -> dict[str, int]:
@@ -81,7 +82,12 @@ def formula_counts(formula: str) -> dict[str, int]:
 
 
 def species(
-    label: str, atoms: dict[str, int], fixed_charge: int = 0, kind: str = "target"
+    label: str,
+    atoms: dict[str, int],
+    fixed_charge: int = 0,
+    kind: str = "target",
+    *,
+    molecule_count: int = 1,
 ) -> Species:
     if set(atoms) - set(ELEMENTS) or any(
         not isinstance(v, int) or v < 0 for v in atoms.values()
@@ -90,7 +96,11 @@ def species(
     if fixed_charge < 0:
         raise ValueError("Negative permanent-charge species unsupported")
     return Species(
-        label, tuple(sorted((k, v) for k, v in atoms.items() if v)), fixed_charge, kind
+        label,
+        tuple(sorted((k, v) for k, v in atoms.items() if v)),
+        fixed_charge,
+        kind,
+        molecule_count,
     )
 
 
@@ -105,7 +115,13 @@ def shifted(
     atoms = parent.composition
     for k, v in delta.items():
         atoms[k] = atoms.get(k, 0) + v
-    return species(label, atoms, parent.fixed_charge + fixed_delta, kind)
+    return species(
+        label,
+        atoms,
+        parent.fixed_charge + fixed_delta,
+        kind,
+        molecule_count=parent.molecule_count,
+    )
 
 
 def _table():
@@ -320,6 +336,96 @@ def candidate_library(comp, target: Species) -> list[Species]:
                         target, f"aspartimide_formula_at_{m.index}", {"H": -2, "O": -1}
                     )
                 )
+    # Phase 2: composition-level alternatives only, restricted to canonical
+    # accessible sites. No enumeration of combined modifications or prediction
+    # of which reactions actually occurred.
+    for m in comp.monomers:
+        if m.index in anchors or m.nnaa_code is not None:
+            continue
+        if m.base_aa == "M":
+            output.append(
+                shifted(target, f"methionine_dioxidation_at_{m.index}", {"O": 2})
+            )
+        elif m.base_aa == "C":
+            for n in (1, 2, 3):
+                output.append(
+                    shifted(target, f"cysteine_oxidation_O{n}_at_{m.index}", {"O": n})
+                )
+        if m.base_aa in "DESTY":
+            output.append(
+                shifted(
+                    target,
+                    f"retained_tert_butyl_formula_at_{m.index}",
+                    {"C": 4, "H": 8},
+                )
+            )
+        if m.base_aa == "K":
+            output.append(
+                shifted(
+                    target,
+                    f"retained_Boc_formula_at_{m.index}",
+                    {"C": 5, "H": 8, "O": 2},
+                )
+            )
+        if m.base_aa in "CNQH":
+            output.append(
+                shifted(
+                    target, f"retained_trityl_formula_at_{m.index}", {"C": 19, "H": 14}
+                )
+            )
+        if m.base_aa == "R":
+            output.append(
+                shifted(
+                    target,
+                    f"retained_Pbf_formula_at_{m.index}",
+                    {"C": 13, "H": 16, "O": 3, "S": 1},
+                )
+            )
+    if (
+        comp.n_terminus == "free"
+        and not any(c["connection_id"].startswith("head_to_tail") for c in connections)
+        and 1 not in anchors
+        and comp.monomers[0].nnaa_code is None
+    ):
+        output.append(
+            shifted(target, "retained_N_Fmoc_formula", {"C": 15, "H": 10, "O": 2})
+        )
+        output.append(
+            shifted(target, "retained_N_Boc_formula", {"C": 5, "H": 8, "O": 2})
+        )
+
+    # A dimer composition is not a confirmed covalent structure. Two copies
+    # of a simple ring monomer have exactly the same m/z when charge doubles.
+    # Do not enumerate arbitrary multiring/linker alternatives.
+    simple_canonical = all(
+        not m.n_methyl and m.nnaa_code is None for m in comp.monomers
+    )
+    if simple_canonical and target.fixed_charge == 0:
+        twice = species(
+            "two_target_copies",
+            {k: 2 * v for k, v in target.atoms},
+            kind="formula_hypothesis",
+            molecule_count=2,
+        )
+        if comp.topology_class == "head_to_tail_cyclic" and len(connections) == 1:
+            output.extend(
+                [
+                    shifted(twice, "cyclic_homodimer_formula", {}),
+                    shifted(twice, "linear_homodimer_formula", {"H": 2, "O": 1}),
+                ]
+            )
+        elif comp.topology_class == "disulfide_cyclic" and len(connections) == 1:
+            output.extend(
+                [
+                    shifted(twice, "two_disulfide_homodimer_formula", {}),
+                    shifted(twice, "one_disulfide_homodimer_formula", {"H": 2}),
+                ]
+            )
+        elif (
+            comp.topology_class == "linear"
+            and sum(m.base_aa == "C" for m in comp.monomers) == 1
+        ):
+            output.append(shifted(twice, "disulfide_homodimer_formula", {"H": -2}))
     for c in connections:
         cid = c["connection_id"]
         if cid.startswith(("head_to_tail", "lactam")):
@@ -405,13 +511,28 @@ def parse_peaks(rows) -> list[dict[str, float]]:
     output = []
     seen = set()
     for i, row in enumerate(rows):
-        if not isinstance(row, dict) or set(row) != {"mz", "intensity"}:
-            raise ValueError(f"Peak {i} requires exactly mz and intensity")
+        if not isinstance(row, dict) or set(row) not in (
+            {"mz", "intensity"},
+            {"mz", "intensity", "charge"},
+        ):
+            raise ValueError(f"Peak {i} requires mz and intensity; optional charge")
         mz, intensity = _float(row["mz"], "mz"), _float(row["intensity"], "intensity")
         if mz <= 0 or intensity < 0 or mz in seen:
             raise ValueError("Require positive unique m/z and nonnegative intensity")
         seen.add(mz)
-        output.append({"mz": mz, "intensity": intensity})
+        result = {"mz": mz, "intensity": intensity}
+        if "charge" in row:
+            charge = row["charge"]
+            if isinstance(charge, str) and charge.isascii() and charge.isdecimal():
+                charge = int(charge)
+            if (
+                isinstance(charge, bool)
+                or not isinstance(charge, int)
+                or not 1 <= charge <= 12
+            ):
+                raise ValueError("Peak charge must be an integer in [1,12]")
+            result["charge"] = charge
+        output.append(result)
     return sorted(output, key=lambda row: row["mz"])
 
 
@@ -421,15 +542,19 @@ def load_peak_csv(path: str | Path) -> list[dict[str, float]]:
         raise ValueError("CSV exceeds 2 MB")
     with path.open(encoding="utf-8-sig", newline="") as stream:
         reader = csv.DictReader(stream)
-        if reader.fieldnames is None or sorted(reader.fieldnames) != [
-            "intensity",
-            "mz",
-        ]:
-            raise ValueError("CSV must contain exactly mz,intensity columns")
+        if reader.fieldnames is None or sorted(reader.fieldnames) not in (
+            ["intensity", "mz"],
+            ["charge", "intensity", "mz"],
+        ):
+            raise ValueError(
+                "CSV must contain mz,intensity and optional charge columns"
+            )
         rows = []
         for row in reader:
             if len(rows) >= MAX_PEAKS:
                 raise ValueError("Too many peak rows")
+            if row.get("charge") == "":
+                del row["charge"]
             rows.append(row)
     return parse_peaks(rows)
 
@@ -454,9 +579,39 @@ def _match(peaks, targets, tolerance):
             {**t, "ppm_error": ppm_error(obs, t["mz"])}
             for t in ordered[lo:hi]
             if abs(ppm_error(obs, t["mz"])) <= tolerance
+            and ("charge" not in peak or peak["charge"] == t.get("charge"))
         ]
         if hits:
-            matches.append({**peak, "hits": hits, "ambiguous": len(hits) != 1})
+            groups = {}
+            for hit in hits:
+                key = (
+                    hit.get("formula"),
+                    hit.get("reference_charge"),
+                    hit.get("charge"),
+                    hit.get("isotope"),
+                )
+                if key[0] is None:
+                    key = (*key, hit["label"])
+                groups.setdefault(key, []).append(hit["label"])
+            matches.append(
+                {
+                    **peak,
+                    "hits": hits,
+                    "ambiguous": len(hits) != 1,
+                    "formula_ion_group_count": len(groups),
+                    "formula_ion_groups": [
+                        {
+                            "formula": k[0],
+                            "reference_charge": k[1],
+                            "charge": k[2],
+                            "isotope": k[3],
+                            "labels": labels,
+                        }
+                        for k, labels in groups.items()
+                    ],
+                    "identity_confirmed": False,
+                }
+            )
     return matches
 
 
@@ -470,6 +625,7 @@ def analyze(
     pH: float = 7.4,
     spectrum_type: str = "ms1",
     precursor_mz=None,
+    precursor_charge: int | None = None,
 ) -> dict[str, Any]:
     tolerance = _float(ppm_tolerance, "ppm_tolerance")
     if not 0 < tolerance <= 1000:
@@ -490,6 +646,16 @@ def analyze(
         raise ValueError("spectrum_type must be ms1 or ms2")
     if precursor_mz is not None and spectrum_type != "ms2":
         raise ValueError("precursor_mz is only meaningful for ms2")
+    if precursor_charge is not None and (
+        spectrum_type != "ms2"
+        or precursor_mz is None
+        or isinstance(precursor_charge, bool)
+        or not isinstance(precursor_charge, int)
+        or not 1 <= precursor_charge <= 12
+    ):
+        raise ValueError(
+            "precursor_charge requires MS2 precursor_mz and an integer in [1,12]"
+        )
     comp, target = reference_species(notation, pH)
     if max_charge < target.fixed_charge:
         raise ValueError("max_charge below intrinsic charge")
@@ -498,6 +664,13 @@ def analyze(
     targets, records, precursor_targets = [], [], []
     for sp in library:
         mono, avg = reference_mass(sp)
+        parent_atoms = {k: n * sp.molecule_count for k, n in target.atoms}
+        atoms = sp.composition
+        parent_delta = {
+            k: atoms.get(k, 0) - parent_atoms.get(k, 0)
+            for k in sorted(set(atoms) | set(parent_atoms))
+            if atoms.get(k, 0) != parent_atoms.get(k, 0)
+        }
         record = {
             "label": sp.label,
             "kind": sp.kind,
@@ -505,11 +678,30 @@ def analyze(
             "reference_charge": sp.fixed_charge,
             "reference_monoisotopic_mass": mono,
             "reference_average_mass": avg,
+            "molecule_count": sp.molecule_count,
+            "delta_elements_vs_single_target": {
+                k: sp.composition.get(k, 0) - target.composition.get(k, 0)
+                for k in sorted(set(sp.composition) | set(target.composition))
+                if sp.composition.get(k, 0) != target.composition.get(k, 0)
+            },
+            "reference_mass_delta_vs_single_target": mono - reference_mass(target)[0],
+            "delta_elements_vs_parent_copies": parent_delta,
+            "reference_mass_delta_vs_parent_copies": mono
+            - reference_mass(target)[0] * sp.molecule_count,
+            "identity_confirmed": False,
             "ions": [],
         }
         for z in range(max(1, sp.fixed_charge), max_charge + 1):
             mz = ion_mz(sp, z)
-            ion = {"charge": z, "mz": mz, "label": sp.label, "kind": sp.kind}
+            ion = {
+                "charge": z,
+                "mz": mz,
+                "label": sp.label,
+                "kind": sp.kind,
+                "formula": record["formula"],
+                "reference_charge": sp.fixed_charge,
+                "molecule_count": sp.molecule_count,
+            }
             precursor_targets.append(ion)
             if sp.kind == "target" or (spectrum_type == "ms1" and rows):
                 envelope = isotope_envelope(sp, z, isotope_bins)
@@ -530,6 +722,9 @@ def analyze(
         "Alternative byproduct/adduct formulas are hypotheses; isobaric and modeled isotope matches are retained.",
         "Positive proton-addition series only; charge states below permanent charge are not modeled.",
         "Signal fraction excludes ambiguous and unmatched peaks; it is not purity or conversion.",
+        "Optional peak charges filter candidates only; they must be assigned independently by the user or instrument.",
+        "A dimer and monomer can share m/z at different charge states; a single formula match cannot distinguish covalent topology or site.",
+        "Unmodeled or combined modifications may be absent from the finite candidate library.",
     ]
     if spectrum_type == "ms1":
         matches = _match(rows, targets, tolerance)
@@ -537,7 +732,7 @@ def analyze(
         table = "intact_ms1_matches"
     else:
         frags = [
-            {"label": lab, "mz": mz, "kind": "canonical_linear_fragment"}
+            {"label": lab, "mz": mz, "kind": "canonical_linear_fragment", "charge": 1}
             for lab, mz in _fragment_library(comp)
         ]
         if not frags:
@@ -550,9 +745,10 @@ def analyze(
             pmz = _float(precursor_mz, "precursor_mz")
             if pmz <= 0:
                 raise ValueError("precursor_mz must be positive")
-            precursor_matches = _match(
-                [{"mz": pmz, "intensity": 0.0}], precursor_targets, tolerance
-            )
+            precursor = {"mz": pmz, "intensity": 0.0}
+            if precursor_charge is not None:
+                precursor["charge"] = precursor_charge
+            precursor_matches = _match([precursor], precursor_targets, tolerance)
         warnings.append(
             "MS2 product ions are never treated as intact target/byproduct evidence."
         )
@@ -581,6 +777,32 @@ def analyze(
                 )
                 / denominator
             )
+    evidence = {}
+    if spectrum_type == "ms1":
+        for match in matches:
+            if match["intensity"] <= 0:
+                continue
+            for hit in match["hits"]:
+                if hit["kind"] == "target" or hit.get("isotope") != 0:
+                    continue
+                entry = evidence.setdefault(
+                    hit["label"],
+                    {
+                        "unique_monoisotopic_peak_count": 0,
+                        "ambiguous_monoisotopic_peak_count": 0,
+                        "identity_confirmed": False,
+                    },
+                )
+                field = (
+                    "ambiguous_monoisotopic_peak_count"
+                    if match["ambiguous"]
+                    else "unique_monoisotopic_peak_count"
+                )
+                entry[field] += 1
+    for record in records[1:]:
+        record["ms1_evidence"] = (
+            evidence.get(record["label"]) if spectrum_type == "ms1" else None
+        )
     return {
         "schema_version": "peptide-lcms-qc/1.0",
         "status": "ok",
@@ -611,6 +833,7 @@ def analyze(
             if unique_mono
             else "no_unique_positive_monoisotopic_target_peak"
         ),
+        "identity_confirmed": False,
         "conversion_estimate": None,
         "warnings": warnings,
     }

@@ -104,3 +104,101 @@ data, not quantitative LC-MS conversion experiments. The module currently
 accepts centroid CSV/JSON, not vendor files or mzML; sodium/ammonium adducts,
 negative ions, chromatographic integration and cyclic MS2 structural
 interpretation remain outside this release.
+
+## Phase 2 — finite impurity composition and charge ambiguity
+
+This is a focused addition to Track #12 objective 2, not a complete experimental
+SPPS byproduct detector. The existing Phase 1 input fields remain valid; the
+optional per-peak integer `charge` (1–12), supplied independently by the user
+or instrument, filters the candidate ion series. CSV accepts an optional
+`charge` column (an empty cell is unknown). It does not infer charge from
+unresolved peak spacing or from the closest candidate. Charge beyond the
+modeled maximum cannot match. An independent MS2 precursor charge may be
+provided via `precursor_charge` alongside `precursor_mz`; it filters
+precursor metadata only. MS2 product ions remain separate.
+
+New single-perturbation hypotheses use these signed *net elemental* changes:
+
+| Candidate | Change | Applicability in this implementation |
+|---|---|---|
+| Met dioxide | +O₂ | Canonical unanchored Met |
+| Cys oxidation | +O, +O₂, +O₃ | Canonical unanchored Cys |
+| Retained tert-butyl | +C₄H₈ | Unanchored D/E/S/T/Y |
+| Retained Boc | +C₅H₈O₂ | Unanchored Lys or free canonical N-terminus |
+| Retained trityl | +C₁₉H₁₄ | Unanchored C/N/Q/H |
+| Retained Fmoc | +C₁₅H₁₀O₂ | Free canonical N-terminus, excluding head-to-tail cycles |
+| Retained Pbf | +C₁₃H₁₆O₃S | Unanchored Arg |
+| Cyclic homodimer | 2 × target composition | Simple head-to-tail ring |
+| Linear homodimer | 2 × target + H₂O | Simple head-to-tail ring |
+| Disulfide homodimer | 2 × target − H₂ | Linear canonical peptide with exactly one Cys |
+| Single-/double-disulfide homodimer | 2 × target + H₂ / 2 × target | Simple single-disulfide ring |
+
+These are formula assignments, not inferred reaction pathways. The precursor
+composition is from the verified graph, and the dimer count is recorded
+explicitly; signed elemental and mass deltas are reported relative both to one
+target and to the declared number of target copies. No arbitrary crosslink
+dimers, combined modifications, heterodimers,
+site-specific MS2, kinetic estimates, or synthesis conditions are proposed.
+Intrinsically charged linked Met and anchored Cys are excluded from these
+new oxidation and retained-group alternatives. The library is not exhaustive:
+for example, an oxidized dimer or residue stereoisomer can remain unmodeled.
+Protecting-group net changes are elemental bookkeeping (not evidence of
+retained groups); see the reference mass changes for Boc/Fmoc/Trt in
+[Carnegie Mellon mass reference table](https://www.chem.cmu.edu/groups/bier/procedure_files/BIER_LAB_RESOURCES/MOLECULAR_INFO_FOR_MS_ANALYSIS/PEPTIDES_PROTEINS/micromass_peptide_ref.pdf)
+and the Pbf composition in [supplier compound record](https://www.sigmaaldrich.com/US/en/product/sial/09654)
+(C₁₃H₁₇ClO₃S minus HCl).
+
+The `formula_ion_groups` organize hits by formula, intrinsic charge, observed
+net charge and isotope bin. Two candidate labels in one group cannot be
+localized by mass. Two groups may also have exactly identical m/z: when a
+neutral monomer carries charge z, a compositionally doubled dimer at charge
+2z has exactly the same monoisotopic m/z. The algorithm retains both; it
+never assumes that a charge assignment implies a particular covalent topology.
+The `ms1_evidence` count on each hypothesis records only positive mono-bin
+matches, separately for unique and ambiguous observations; null means no such
+evidence. No isotope-only peak, zero signal, or MS2 product ion contributes.
+Every identity flag remains false, even when one library entry is compatible.
+
+### Published experimental observations (additional Phase 2 check)
+
+Run the offline fixed transcription:
+
+```bash
+python examples/lcms_qc/validate_impurity_evidence.py
+python -m pytest -q tests/peptide/test_lcms_impurities.py
+```
+
+[Gauna et al. (2024), Table 1](https://doi.org/10.4067/s0717-97072024000106038)
+reported linear, cyclic and dimer assignments separated by chromatography.
+The seven unique reported analyte/charge pairs (integer m/z labels, not
+high-resolution centroid data) agree within 1 Da with theoretical values.
+The study reports the monomer and dimer at the same nominal labels, 604
+and 302, but at different retention times (4.9 and 5.1 min).
+For example the predicted monomer +1 and dimer +2 are both 604.320171,
+and monomer +2 and dimer +4 are both 302.663724; the latter reported
+integer label is 302, so rounding conventions cannot be inferred from
+this table. A dimer +3 candidate predicts 403.215873 versus reported 403.
+No ppm accuracy claim is made for these data.
+
+[Gu and Robinson (2015), Figure 3](https://doi.org/10.1371/journal.pone.0116606.g003)
+published three observed methionine-oxidized ubiquitin peptide precursors at
+641.36, 391.22 and 920.02 m/z. Predictions are 641.365399, 391.217475 and
+920.018438, all compatible within 10 ppm of the *printed two-decimal values*.
+These are proteolytic model-peptide measurements, not SPPS impurity standards;
+the article's panel b figure gives +2H, while its caption omits the 2.
+The audit finds precursor compatibility only, not an independently verified
+oxidation site. No intensities are reconstructed and no raw spectra are
+redistributed. See [fixed results](impurity-evidence-summary.json).
+An independent peptide-pool study also observed oxidation and disulfide
+dimers ([Separations 2025, 12, 36](https://doi.org/10.3390/separations12020036),
+Figure 5), illustrating that these alternatives matter in real samples;
+its assignments are not counted in the numerical check.
+
+These checks do not establish quantitative sensitivity, specificity, impurity
+purity, or crosslinked-product accuracy. Real impurity standards, retention
+time, isotope-resolved measurements and modified/cyclic MS2 are still needed.
+The new test fixtures are deliberately synthetic arithmetic and negative
+controls, not instrument observations.
+
+Development and literature cross-checking were AI-assisted. Numerical evidence
+and source limitations are recorded explicitly for independent review.
