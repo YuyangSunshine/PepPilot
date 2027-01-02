@@ -184,7 +184,7 @@ def main(argv: list[str] | None = None) -> int:
     p_syn.add_argument("notation", help="BILN / HELM / sequence")
     p_syn.add_argument("--morphology", default="solution_monomer")
 
-    p_mcts = sub.add_parser("mcts", help="Run multi-step Physics-Rollout MCTS combinatorial macrocycle/bicycle optimization")
+    p_mcts = sub.add_parser("mcts", help="Run multi-step Physics-Rollout or Pareto-EHVI MCTS macrocycle optimization")
     p_mcts.add_argument("notation", help="Parent BILN / HELM")
     p_mcts.add_argument("--depth", type=int, default=3)
     p_mcts.add_argument("--iterations", type=int, default=45)
@@ -194,6 +194,15 @@ def main(argv: list[str] | None = None) -> int:
         choices=["heuristic", "rdkit_3d", "chameleonic_3d", "pocket_docking", "cpmp", "gp_surrogate", "hybrid"],
     )
     p_mcts.add_argument("--selection-policy", default="ucb1", choices=["puct", "ucb1"])
+    p_mcts.add_argument("--optimization-mode", default="scalar", choices=["scalar", "pareto_ehvi"])
+    p_mcts.add_argument("--pareto-policy", default="ehvi", choices=["ehvi", "pareto_ucb"])
+    p_mcts.add_argument(
+        "--permeability-mode",
+        default="chameleonic_3d",
+        choices=["chameleonic_3d", "rdkit_3d", "cpmp", "heuristic", "auto"],
+    )
+    p_mcts.add_argument("--reference-point", type=float, nargs="+", default=None)
+    p_mcts.add_argument("--num-conformers", type=int, default=4)
     p_mcts.add_argument("--batch-size", type=int, default=1)
     p_mcts.add_argument("--workers", type=int, default=1)
     p_mcts.add_argument("--receptor", default=None)
@@ -333,6 +342,11 @@ def main(argv: list[str] | None = None) -> int:
             iterations=args.iterations,
             rollout_mode=args.rollout_mode,
             selection_policy=args.selection_policy,
+            optimization_mode=args.optimization_mode,
+            pareto_selection_policy=args.pareto_policy,
+            permeability_mode=args.permeability_mode,
+            reference_point=args.reference_point,
+            num_conformers=args.num_conformers,
             batch_size=args.batch_size,
             max_workers=args.workers,
             receptor_path=args.receptor,

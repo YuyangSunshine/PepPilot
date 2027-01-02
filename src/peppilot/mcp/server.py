@@ -486,7 +486,7 @@ class PepPilotMCPServer:
             },
             {
                 "name": "peppilot_mcts_optimize",
-                "description": "Run multi-step Physics-Rollout Monte Carlo Tree Search (PUCT/UCB1) over combinatorial macrocycle & bicycle modifications with pluggable RDKit 3D conformer physics, pocket docking, CPMP permeability, Tobit-EI GP uncertainty, and batched parallel child evaluation.",
+                "description": "Run multi-step Physics-Rollout MCTS (PUCT/UCB1) or Multi-Objective Pareto-Hypervolume (EHVI) MCTS over combinatorial macrocycle & bicycle modifications with RDKit 3D, dual-solvent chameleonic 3D-PSA, SPPS/cyclization feasibility, pocket docking, CPMP permeability, Tobit-EI GP, and deterministic batched parallel evaluation.",
                 "inputSchema": {
                     "type": "object",
                     "properties": {
@@ -503,6 +503,15 @@ class PepPilotMCPServer:
                             "default": "heuristic",
                         },
                         "selection_policy": {"type": "string", "enum": ["puct", "ucb1"], "default": "ucb1"},
+                        "optimization_mode": {"type": "string", "enum": ["scalar", "pareto_ehvi"], "default": "scalar"},
+                        "pareto_selection_policy": {"type": "string", "enum": ["ehvi", "pareto_ucb"], "default": "ehvi"},
+                        "permeability_mode": {
+                            "type": "string",
+                            "enum": ["chameleonic_3d", "rdkit_3d", "cpmp", "heuristic", "auto"],
+                            "default": "chameleonic_3d",
+                        },
+                        "reference_point": {"type": "array", "items": {"type": "number"}},
+                        "ehvi_weight": {"type": "number", "default": 0.65},
                         "exploration_c": {"type": "number", "default": 1.2},
                         "batch_size": {"type": "integer", "default": 1},
                         "max_workers": {"type": "integer", "default": 1},
@@ -1003,6 +1012,11 @@ class PepPilotMCPServer:
                 seed=int(args.get("seed", 42)),
                 rollout_mode=str(args.get("rollout_mode", "heuristic")),
                 selection_policy=str(args.get("selection_policy", "ucb1")),
+                optimization_mode=str(args.get("optimization_mode", "scalar")),
+                pareto_selection_policy=str(args.get("pareto_selection_policy", "ehvi")),
+                permeability_mode=str(args.get("permeability_mode", "chameleonic_3d")),
+                reference_point=args.get("reference_point"),
+                ehvi_weight=float(args.get("ehvi_weight", 0.65)),
                 exploration_c=float(args.get("exploration_c", 1.2)),
                 batch_size=int(args.get("batch_size", 1)),
                 max_workers=int(args.get("max_workers", 1)),
