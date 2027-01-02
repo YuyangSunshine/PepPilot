@@ -1,0 +1,515 @@
+{
+  "provenance": {
+    "kremsmayr_2022": {
+      "citation": "Kremsmayr et al., J. Med. Chem. 2022, 65(8), 6191-6206",
+      "doi": "10.1021/acs.jmedchem.2c00094",
+      "pmcid": "PMC9059125"
+    },
+    "bottger_2017": {
+      "citation": "Bottger et al., PLoS ONE 2017, 12(6), e0178943",
+      "doi": "10.1371/journal.pone.0178943",
+      "pmcid": "PMC5456363"
+    }
+  },
+  "kremsmayr_sgf": {
+    "cleavage_site_audit": {
+      "annotated_cleavage_sites": 1,
+      "top1_recall": 1.0,
+      "top2_recall": 1.0,
+      "top1_hits": 1,
+      "top2_hits": 1,
+      "records": [
+        {
+          "id": "somatostatin",
+          "reported_t12": "13 +/- 2 min",
+          "observed_primary_bond": "7-8",
+          "predicted_top3_bonds": [
+            "7-8",
+            "5-6",
+            "10-11"
+          ],
+          "predicted_top_enzyme": "pepsin",
+          "total_hazard_rate": 1.89763,
+          "stability_index": 0.1364,
+          "risk_tier": "very_high_risk",
+          "site_match_rank": 1
+        },
+        {
+          "id": "rtd1",
+          "reported_t12": "2.2 +/- 0.3 h",
+          "observed_primary_bond": null,
+          "predicted_top3_bonds": [
+            "1-2"
+          ],
+          "predicted_top_enzyme": "pepsin",
+          "total_hazard_rate": 0.44442,
+          "stability_index": 0.6271,
+          "risk_tier": "moderate_risk",
+          "site_match_rank": null
+        },
+        {
+          "id": "octreotide",
+          "reported_t12": "> 24 h",
+          "observed_primary_bond": null,
+          "predicted_top3_bonds": [],
+          "predicted_top_enzyme": null,
+          "total_hazard_rate": 0.03073,
+          "stability_index": 0.9682,
+          "risk_tier": "low_risk",
+          "site_match_rank": null
+        },
+        {
+          "id": "oxytocin",
+          "reported_t12": "> 24 h",
+          "observed_primary_bond": null,
+          "predicted_top3_bonds": [],
+          "predicted_top_enzyme": null,
+          "total_hazard_rate": 0.10562,
+          "stability_index": 0.895,
+          "risk_tier": "low_risk",
+          "site_match_rank": null
+        },
+        {
+          "id": "vasopressin",
+          "reported_t12": "> 24 h",
+          "observed_primary_bond": null,
+          "predicted_top3_bonds": [
+            "2-3",
+            "3-4"
+          ],
+          "predicted_top_enzyme": "pepsin",
+          "total_hazard_rate": 0.24562,
+          "stability_index": 0.7727,
+          "risk_tier": "low_risk",
+          "site_match_rank": null
+        },
+        {
+          "id": "desmopressin",
+          "reported_t12": "> 24 h",
+          "observed_primary_bond": null,
+          "predicted_top3_bonds": [
+            "2-3",
+            "3-4"
+          ],
+          "predicted_top_enzyme": "pepsin",
+          "total_hazard_rate": 0.24562,
+          "stability_index": 0.7727,
+          "risk_tier": "low_risk",
+          "site_match_rank": null
+        },
+        {
+          "id": "linaclotide",
+          "reported_t12": "> 24 h",
+          "observed_primary_bond": null,
+          "predicted_top3_bonds": [
+            "13-14"
+          ],
+          "predicted_top_enzyme": "pepsin",
+          "total_hazard_rate": 0.12547,
+          "stability_index": 0.8766,
+          "risk_tier": "low_risk",
+          "site_match_rank": null
+        },
+        {
+          "id": "plecanatide",
+          "reported_t12": "> 24 h",
+          "observed_primary_bond": null,
+          "predicted_top3_bonds": [
+            "5-6",
+            "15-16",
+            "6-7"
+          ],
+          "predicted_top_enzyme": "pepsin",
+          "total_hazard_rate": 0.53013,
+          "stability_index": 0.5731,
+          "risk_tier": "moderate_risk",
+          "site_match_rank": null
+        },
+        {
+          "id": "dolcanatide",
+          "reported_t12": "> 24 h",
+          "observed_primary_bond": null,
+          "predicted_top3_bonds": [
+            "5-6",
+            "6-7"
+          ],
+          "predicted_top_enzyme": "pepsin",
+          "total_hazard_rate": 0.38051,
+          "stability_index": 0.6706,
+          "risk_tier": "moderate_risk",
+          "site_match_rank": null
+        }
+      ]
+    },
+    "benchmark": {
+      "overall": {
+        "spearman_rho": 0.641689,
+        "roc_auc": 0.928571,
+        "n_stable": 7,
+        "n_labile": 2
+      },
+      "family_collapsed": {
+        "n_families": 4,
+        "spearman_rho": 0.737865,
+        "roc_auc": 1.0
+      },
+      "all_metrics_summary": {
+        "stability_index": {
+          "overall_spearman_rho": 0.641689,
+          "overall_roc_auc": 0.928571,
+          "family_collapsed_spearman_rho": 0.737865,
+          "family_collapsed_roc_auc": 1.0
+        },
+        "bottleneck_stability_index": {
+          "overall_spearman_rho": 0.73646,
+          "overall_roc_auc": 1.0,
+          "family_collapsed_spearman_rho": 0.948683,
+          "family_collapsed_roc_auc": 1.0
+        },
+        "mean_bond_stability_index": {
+          "overall_spearman_rho": 0.366679,
+          "overall_roc_auc": 0.714286,
+          "family_collapsed_spearman_rho": 0.210819,
+          "family_collapsed_roc_auc": 0.75
+        }
+      },
+      "cross_fold_leakage_pairs": 0
+    }
+  },
+  "kremsmayr_sif": {
+    "cleavage_site_audit": {
+      "annotated_cleavage_sites": 9,
+      "top1_recall": 0.8889,
+      "top2_recall": 1.0,
+      "top1_hits": 8,
+      "top2_hits": 9,
+      "records": [
+        {
+          "id": "somatostatin",
+          "reported_t12": "< 3 min",
+          "observed_primary_bond": null,
+          "predicted_top3_bonds": [
+            "6-7",
+            "7-8",
+            "8-9"
+          ],
+          "predicted_top_enzyme": "chymotrypsin",
+          "total_hazard_rate": 5.0451,
+          "stability_index": 0.0107,
+          "risk_tier": "very_high_risk",
+          "site_match_rank": null
+        },
+        {
+          "id": "vasopressin",
+          "reported_t12": "< 3 min",
+          "observed_primary_bond": "8-9",
+          "predicted_top3_bonds": [
+            "8-9",
+            "2-3",
+            "3-4"
+          ],
+          "predicted_top_enzyme": "trypsin",
+          "total_hazard_rate": 1.679,
+          "stability_index": 0.2207,
+          "risk_tier": "very_high_risk",
+          "site_match_rank": 1
+        },
+        {
+          "id": "rtd1",
+          "reported_t12": "3 +/- 1 min",
+          "observed_primary_bond": null,
+          "predicted_top3_bonds": [
+            "18-1",
+            "2-3",
+            "4-5"
+          ],
+          "predicted_top_enzyme": "trypsin",
+          "total_hazard_rate": 1.9686,
+          "stability_index": 0.17,
+          "risk_tier": "very_high_risk",
+          "site_match_rank": null
+        },
+        {
+          "id": "plecanatide",
+          "reported_t12": "5 +/- 1 min",
+          "observed_primary_bond": "15-16",
+          "predicted_top3_bonds": [
+            "15-16",
+            "1-2",
+            "6-7"
+          ],
+          "predicted_top_enzyme": "carboxypeptidase",
+          "total_hazard_rate": 0.64221,
+          "stability_index": 0.561,
+          "risk_tier": "moderate_risk",
+          "site_match_rank": 1
+        },
+        {
+          "id": "c_ot",
+          "reported_t12": "7 +/- 1 min",
+          "observed_primary_bond": "2-3",
+          "predicted_top3_bonds": [
+            "8-9",
+            "2-3"
+          ],
+          "predicted_top_enzyme": "chymotrypsin",
+          "total_hazard_rate": 0.66575,
+          "stability_index": 0.5493,
+          "risk_tier": "moderate_risk",
+          "site_match_rank": 2
+        },
+        {
+          "id": "oxytocin",
+          "reported_t12": "8 +/- 1 min",
+          "observed_primary_bond": "8-9",
+          "predicted_top3_bonds": [
+            "8-9",
+            "2-3"
+          ],
+          "predicted_top_enzyme": "chymotrypsin",
+          "total_hazard_rate": 1.00075,
+          "stability_index": 0.4063,
+          "risk_tier": "high_risk",
+          "site_match_rank": 1
+        },
+        {
+          "id": "linaclotide",
+          "reported_t12": "54 +/- 3 min",
+          "observed_primary_bond": "13-14",
+          "predicted_top3_bonds": [
+            "13-14",
+            "4-5"
+          ],
+          "predicted_top_enzyme": "carboxypeptidase",
+          "total_hazard_rate": 0.32905,
+          "stability_index": 0.7437,
+          "risk_tier": "moderate_risk",
+          "site_match_rank": 1
+        },
+        {
+          "id": "desmopressin",
+          "reported_t12": "2.8 +/- 0.2 h",
+          "observed_primary_bond": "2-3",
+          "predicted_top3_bonds": [
+            "2-3",
+            "3-4",
+            "8-9"
+          ],
+          "predicted_top_enzyme": "chymotrypsin",
+          "total_hazard_rate": 0.68,
+          "stability_index": 0.5423,
+          "risk_tier": "moderate_risk",
+          "site_match_rank": 1
+        },
+        {
+          "id": "nme_g9_ot",
+          "reported_t12": "2.9 +/- 0.1 h",
+          "observed_primary_bond": "2-3",
+          "predicted_top3_bonds": [
+            "2-3"
+          ],
+          "predicted_top_enzyme": "chymotrypsin",
+          "total_hazard_rate": 0.43075,
+          "stability_index": 0.6786,
+          "risk_tier": "moderate_risk",
+          "site_match_rank": 1
+        },
+        {
+          "id": "b3h_l8_ot_proxy",
+          "reported_t12": "3.6 +/- 0.1 h",
+          "observed_primary_bond": "2-3",
+          "predicted_top3_bonds": [
+            "2-3"
+          ],
+          "predicted_top_enzyme": "chymotrypsin",
+          "total_hazard_rate": 0.40075,
+          "stability_index": 0.6972,
+          "risk_tier": "moderate_risk",
+          "site_match_rank": 1
+        },
+        {
+          "id": "came_l8_ot_proxy",
+          "reported_t12": "4.4 +/- 0.3 h",
+          "observed_primary_bond": "2-3",
+          "predicted_top3_bonds": [
+            "2-3"
+          ],
+          "predicted_top_enzyme": "chymotrypsin",
+          "total_hazard_rate": 0.40075,
+          "stability_index": 0.6972,
+          "risk_tier": "moderate_risk",
+          "site_match_rank": 1
+        },
+        {
+          "id": "octreotide",
+          "reported_t12": "8.3 +/- 1.0 h",
+          "observed_primary_bond": null,
+          "predicted_top3_bonds": [
+            "5-6"
+          ],
+          "predicted_top_enzyme": "trypsin",
+          "total_hazard_rate": 0.2509,
+          "stability_index": 0.7979,
+          "risk_tier": "moderate_risk",
+          "site_match_rank": null
+        },
+        {
+          "id": "all_d_retroinverse_ot",
+          "reported_t12": "> 24 h",
+          "observed_primary_bond": null,
+          "predicted_top3_bonds": [],
+          "predicted_top_enzyme": null,
+          "total_hazard_rate": 0.01137,
+          "stability_index": 0.9898,
+          "risk_tier": "low_risk",
+          "site_match_rank": null
+        },
+        {
+          "id": "dolcanatide",
+          "reported_t12": "> 24 h",
+          "observed_primary_bond": null,
+          "predicted_top3_bonds": [
+            "6-7",
+            "8-9",
+            "10-11"
+          ],
+          "predicted_top_enzyme": "chymotrypsin",
+          "total_hazard_rate": 0.35374,
+          "stability_index": 0.7273,
+          "risk_tier": "moderate_risk",
+          "site_match_rank": null
+        }
+      ]
+    },
+    "benchmark": {
+      "overall": {
+        "spearman_rho": 0.862184,
+        "roc_auc": 0.857143,
+        "n_stable": 7,
+        "n_labile": 7
+      },
+      "family_collapsed": {
+        "n_families": 5,
+        "spearman_rho": 1.0,
+        "roc_auc": 1.0
+      },
+      "all_metrics_summary": {
+        "stability_index": {
+          "overall_spearman_rho": 0.862184,
+          "overall_roc_auc": 0.857143,
+          "family_collapsed_spearman_rho": 1.0,
+          "family_collapsed_roc_auc": 1.0
+        },
+        "bottleneck_stability_index": {
+          "overall_spearman_rho": 0.755891,
+          "overall_roc_auc": 0.795918,
+          "family_collapsed_spearman_rho": 0.9,
+          "family_collapsed_roc_auc": 1.0
+        },
+        "mean_bond_stability_index": {
+          "overall_spearman_rho": 0.789416,
+          "overall_roc_auc": 0.795918,
+          "family_collapsed_spearman_rho": 0.9,
+          "family_collapsed_roc_auc": 1.0
+        }
+      },
+      "within_family_matched_pairs": {
+        "concordant": 21,
+        "discordant": 3,
+        "tied_prediction": 1,
+        "concordance_rate": 0.875
+      },
+      "cross_fold_leakage_pairs": 0
+    }
+  },
+  "honest_boundary_controls": [
+    {
+      "id": "sfti1_trypsin_inhibitor",
+      "reported_t12_sif": "16.3 +/- 2.7 h",
+      "predicted_sgf_stability_index": 0.9594,
+      "predicted_sif_stability_index": 0.4653,
+      "predicted_sif_top_hotspots": [
+        "5-6",
+        "2-3"
+      ],
+      "failure_mode": "SFTI-1 is a nanomolar canonical trypsin active-site inhibitor (Lys5 binds S1 tightly without productive dissociation); a cleavage-site model flags Lys5-Ser6 and Arg2-Cys3 without 3D enzyme-inhibition kinetics."
+    }
+  ],
+  "bottger_2017_serum_oncocin": [
+    {
+      "id": "Onc18",
+      "reported_tier": "Medium (Table 3; mouse serum t1/2 20-25 min, <13% intact at 1 h in commercial serum)",
+      "observed_cleavage_bonds": [
+        "14-15",
+        "15-16"
+      ],
+      "predicted_top3_bonds": [
+        "14-15",
+        "15-16",
+        "6-7"
+      ],
+      "serum_hazard_rate": 2.5203,
+      "serum_stability_index": 0.25,
+      "primary_observed_in_top2": true
+    },
+    {
+      "id": "Onc72",
+      "reported_tier": "Medium (Table 3; mouse serum t1/2 3 h, 64 +/- 2% intact at 1 h in commercial serum)",
+      "observed_cleavage_bonds": [
+        "14-15"
+      ],
+      "predicted_top3_bonds": [
+        "14-15",
+        "6-7",
+        "17-18"
+      ],
+      "serum_hazard_rate": 1.88918,
+      "serum_stability_index": 0.3538,
+      "primary_observed_in_top2": true
+    },
+    {
+      "id": "Onc112",
+      "reported_tier": "High (Table 3; mouse serum t1/2 > 8 h, >98% intact at 1 h in commercial serum)",
+      "observed_cleavage_bonds": [],
+      "predicted_top3_bonds": [
+        "6-7",
+        "1-2",
+        "17-18"
+      ],
+      "serum_hazard_rate": 0.98706,
+      "serum_stability_index": 0.5811,
+      "primary_observed_in_top2": null
+    },
+    {
+      "id": "AAYR-Onc112",
+      "reported_tier": "Low (Table 3; 3-15% intact at 1 h; metabolites 3-23, 4-23, 5-23)",
+      "observed_cleavage_bonds": [
+        "2-3",
+        "4-5"
+      ],
+      "predicted_top3_bonds": [
+        "2-3",
+        "4-5",
+        "1-2"
+      ],
+      "serum_hazard_rate": 2.72956,
+      "serum_stability_index": 0.2228,
+      "primary_observed_in_top2": true
+    },
+    {
+      "id": "LVPR-Onc112",
+      "reported_tier": "Low (Table 3; 8-31% intact at 1 h in serum/plasma; metabolites 4-23, 5-23)",
+      "observed_cleavage_bonds": [
+        "4-5"
+      ],
+      "predicted_top3_bonds": [
+        "4-5",
+        "1-2",
+        "10-11"
+      ],
+      "serum_hazard_rate": 1.84226,
+      "serum_stability_index": 0.363,
+      "primary_observed_in_top2": true
+    }
+  ]
+}

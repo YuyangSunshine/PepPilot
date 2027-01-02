@@ -1,0 +1,157 @@
+{
+  "provenance": {
+    "source_citation": "Mathur et al., PLoS ONE 2018, 13(6), e0196829 (PLifePred / PEPlife)",
+    "doi": "10.1371/journal.pone.0196829",
+    "pmcid": "PMC5983457",
+    "source_url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0196829.s007&type=supplementary",
+    "source_sha256": "b4725d20f88fedd9a0095eca79b0467ebc6027671e9b3abd252bac96e758c049",
+    "total_source_rows": 261,
+    "parsed_in_scope": 253,
+    "skipped_unparseable_or_non_biln": 8
+  },
+  "family_disjoint_threshold_0_50": {
+    "n_families": 86,
+    "cross_fold_leakage_pairs": 0,
+    "all_metrics_summary": {
+      "stability_index": {
+        "overall_spearman_rho": 0.010988,
+        "overall_roc_auc": 0.546807,
+        "family_collapsed_spearman_rho": -0.110233,
+        "family_collapsed_roc_auc": 0.45614
+      },
+      "bottleneck_stability_index": {
+        "overall_spearman_rho": 0.267051,
+        "overall_roc_auc": 0.662903,
+        "family_collapsed_spearman_rho": 0.089265,
+        "family_collapsed_roc_auc": 0.609375
+      },
+      "mean_bond_stability_index": {
+        "overall_spearman_rho": 0.242336,
+        "overall_roc_auc": 0.616063,
+        "family_collapsed_spearman_rho": 0.137218,
+        "family_collapsed_roc_auc": 0.564693
+      }
+    },
+    "exact_sequence_modification_pairs": {
+      "concordant": 28,
+      "discordant": 19,
+      "tied_prediction": 0,
+      "concordance_rate": 0.5957
+    },
+    "family_disjoint_folds": [
+      {
+        "fold": 0,
+        "n_records": 62,
+        "n_families": 1,
+        "spearman_rho": -0.530304,
+        "roc_auc": 0.116379,
+        "bottleneck_roc_auc": 0.400862
+      },
+      {
+        "fold": 1,
+        "n_records": 48,
+        "n_families": 21,
+        "spearman_rho": -0.215358,
+        "roc_auc": 0.375661,
+        "bottleneck_roc_auc": 0.575838
+      },
+      {
+        "fold": 2,
+        "n_records": 48,
+        "n_families": 21,
+        "spearman_rho": 0.101618,
+        "roc_auc": 0.571429,
+        "bottleneck_roc_auc": 0.624176
+      },
+      {
+        "fold": 3,
+        "n_records": 48,
+        "n_families": 22,
+        "spearman_rho": -0.245208,
+        "roc_auc": 0.471154,
+        "bottleneck_roc_auc": 0.508741
+      },
+      {
+        "fold": 4,
+        "n_records": 47,
+        "n_families": 21,
+        "spearman_rho": -0.202078,
+        "roc_auc": 0.415414,
+        "bottleneck_roc_auc": 0.551692
+      }
+    ]
+  },
+  "family_disjoint_threshold_0_40": {
+    "n_families": 67,
+    "cross_fold_leakage_pairs": 0,
+    "all_metrics_summary": {
+      "stability_index": {
+        "overall_spearman_rho": 0.010988,
+        "overall_roc_auc": 0.546807,
+        "family_collapsed_spearman_rho": -0.013211,
+        "family_collapsed_roc_auc": 0.518018
+      },
+      "bottleneck_stability_index": {
+        "overall_spearman_rho": 0.267051,
+        "overall_roc_auc": 0.662903,
+        "family_collapsed_spearman_rho": 0.09694,
+        "family_collapsed_roc_auc": 0.605856
+      },
+      "mean_bond_stability_index": {
+        "overall_spearman_rho": 0.242336,
+        "overall_roc_auc": 0.616063,
+        "family_collapsed_spearman_rho": 0.097768,
+        "family_collapsed_roc_auc": 0.53964
+      }
+    },
+    "exact_sequence_modification_pairs": {
+      "concordant": 28,
+      "discordant": 19,
+      "tied_prediction": 0,
+      "concordance_rate": 0.5957
+    },
+    "family_disjoint_folds": [
+      {
+        "fold": 0,
+        "n_records": 64,
+        "n_families": 1,
+        "spearman_rho": -0.421211,
+        "roc_auc": 0.133333,
+        "bottleneck_roc_auc": 0.3875
+      },
+      {
+        "fold": 1,
+        "n_records": 48,
+        "n_families": 13,
+        "spearman_rho": 0.29965,
+        "roc_auc": 0.659612,
+        "bottleneck_roc_auc": 0.701058
+      },
+      {
+        "fold": 2,
+        "n_records": 47,
+        "n_families": 17,
+        "spearman_rho": -0.24452,
+        "roc_auc": 0.460417,
+        "bottleneck_roc_auc": 0.759375
+      },
+      {
+        "fold": 3,
+        "n_records": 47,
+        "n_families": 18,
+        "spearman_rho": 0.051323,
+        "roc_auc": 0.445701,
+        "bottleneck_roc_auc": 0.559955
+      },
+      {
+        "fold": 4,
+        "n_records": 47,
+        "n_families": 18,
+        "spearman_rho": -0.293251,
+        "roc_auc": 0.399436,
+        "bottleneck_roc_auc": 0.550752
+      }
+    ]
+  },
+  "interpretation": "Across heterogeneous peptide lengths (5-48 aa) in blood/plasma/in vivo PK, unnormalized total_hazard_rate is confounded by peptide length (longer peptides evade rapid renal filtration while carrying more background bonds). Rate-limiting bottleneck hazard (bottleneck_stability_index) and length-normalized hazard density (mean_bond_stability_index) retain positive zero-shot signal across family-collapsed homology clusters without any parameter fitting, while exact-sequence modification pairs show directional improvement under terminal capping, cyclization, and D-AA substitution."
+}
