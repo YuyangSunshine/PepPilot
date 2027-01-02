@@ -30,7 +30,15 @@ from pathlib import Path
 import random
 from typing import Any
 
-from .chemistry.notation import BETA_AA_MONOMERS, CANONICAL_AA, PEPTOID_MONOMERS, CompiledPeptide, parse_notation
+from .chemistry.notation import (
+    BETA_AA_MONOMERS,
+    CANONICAL_AA,
+    CLICK_ALKYNE_MONOMERS,
+    CLICK_AZIDE_MONOMERS,
+    PEPTOID_MONOMERS,
+    CompiledPeptide,
+    parse_notation,
+)
 from .design.generators import (
     _rebuild_biln_with_replacement,
     detect_crosslink_anchors,
@@ -268,6 +276,7 @@ def recommend_synthesis_and_assembly_conditions(
     aib_cnt = sum(1 for m in comp.monomers if m.nnaa_code == "Aib")
     peptoid_cnt = sum(1 for m in comp.monomers if m.nnaa_code in PEPTOID_MONOMERS)
     beta_cnt = sum(1 for m in comp.monomers if m.nnaa_code in BETA_AA_MONOMERS)
+    click_cnt = sum(1 for m in comp.monomers if m.nnaa_code in CLICK_AZIDE_MONOMERS or m.nnaa_code in CLICK_ALKYNE_MONOMERS)
 
     # 1. Deterministic Fmoc-SPPS & Cyclization / Crosslinking Synthesis Diagnostics
     beta_branched = sum(1 for m in comp.monomers if m.base_aa in {"V", "I", "T"})
@@ -283,6 +292,10 @@ def recommend_synthesis_and_assembly_conditions(
         coupling_reagent = "HATU / HOAt / DIPEA (double coupling, 60 min or 50 °C microwave)"
     if beta_cnt > 0:
         spps_risks.append(f"Contains {beta_cnt} beta-amino acid residue(s): use Fmoc-beta-AA building blocks with extended HATU/DIPEA coupling times.")
+    if click_cnt > 0:
+        spps_risks.append(
+            f"Contains {click_cnt} azido/alkynyl click residue(s): avoid thiol scavengers (EDT/DODT) during TFA cleavage when free azides remain to prevent azide reduction."
+        )
     if hydro_stretch >= 4 or beta_branched >= max(3, int(0.4 * comp.length)):
         spps_risks.append(f"On-resin beta-sheet aggregation risk (hydrophobic stretch={hydro_stretch}, beta-branched={beta_branched}): use low-loading Rink Amide / 2-ClTrt resin (<=0.35 mmol/g) and DMF/DMSO or pseudoproline dipeptides.")
 
@@ -303,6 +316,16 @@ def recommend_synthesis_and_assembly_conditions(
         cyclization_protocol = "Linear cleavage -> Aqueous/DMF Cys bis-alkylation with 1,3-dichloroacetone (1.5 eq DCA, 1 mM peptide, 50 mM NH4HCO3 pH 8.0 + TCEP)"
     elif comp.topology_class == "thioacetal_stapled_cyclic":
         cyclization_protocol = "Linear cleavage -> Methylene bis-thioacetal Cys stapling with diiodomethane (CH2I2, 5 eq) and Et3N/K2CO3 in degassed H2O/THF (reduction-resistant disulfide mimetic)"
+    elif comp.topology_class in {"lactam_cyclic", "head_to_sidechain_lactam_cyclic", "sidechain_to_tail_lactam_cyclic"}:
+        cyclization_protocol = (
+            "Orthogonal protecting-group SPPS (OAll/Aloc or O-2-PhiPr/Mtt) -> selective deprotection "
+            "(Pd(PPh3)4/PhSiH3 or 1% TFA/DCM) -> on-resin macrolactamization (PyAOP/HOAt/DIPEA in DMF) -> global TFA cleavage"
+        )
+    elif comp.topology_class in {"triazole_click_cyclic", "multi_bridge_bicyclic"}:
+        cyclization_protocol = (
+            "Cu(I)-catalyzed azide-alkyne cycloaddition (CuAAC) yielding regioselective 1,4-disubstituted 1,2,3-triazole "
+            "(on-resin CuI/DIPEA/2,6-lutidine in DMF or solution CuSO4/sodium ascorbate/THPTA in H2O/tBuOH under N2)"
+        )
     elif comp.topology_class == "perfluoroaryl_stapled_cyclic":
         cyclization_protocol = "Linear cleavage -> SNAr cysteine perfluoroarylation with hexafluorobenzene (HFB) or decafluorobiphenyl (DFB, 50 mM Tris/DMF pH 8.0)"
 

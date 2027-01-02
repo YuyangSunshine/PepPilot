@@ -142,6 +142,8 @@ def test_qm_resp_signoff_rejects_single_conformer_or_unknown_bundle(tmp_path: Pa
 
 
 def test_all_eight_pr4_bundles_registered_in_qm_resp_models():
+    from peppilot.chemistry.parameter_bundles import CROSSLINKER_PARAMETER_BUNDLES
+
     expected = {
         "RCM_S5_S5",
         "RCM_R8_S5",
@@ -151,8 +153,10 @@ def test_all_eight_pr4_bundles_registered_in_qm_resp_models():
         "DFB_CYS2",
         "BETA_BACKBONE",
         "PEPTOID_BACKBONE",
+        "LACTAM_BRIDGE",
+        "CUAAC_TRIAZOLE",
     }
-    assert set(QM_RESP_BUNDLE_MODELS.keys()) == expected
+    assert set(QM_RESP_BUNDLE_MODELS.keys()) == expected == set(CROSSLINKER_PARAMETER_BUNDLES.keys())
 
 
 def test_validate_and_promote_qm_resp_signoff_manifest_strict_gates(tmp_path: Path):
@@ -355,7 +359,7 @@ def test_qm_resp_signoff_direct_import_has_no_circular_import():
             sys.executable,
             "-c",
             "from peppilot.engines.qm_resp_signoff import QM_RESP_BUNDLE_MODELS, run_multiconformer_qm_resp_signoff; "
-            "assert len(QM_RESP_BUNDLE_MODELS) == 8",
+            "assert len(QM_RESP_BUNDLE_MODELS) == 10",
         ],
         env=env,
         capture_output=True,

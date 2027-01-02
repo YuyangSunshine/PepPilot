@@ -165,7 +165,8 @@ def test_bounty3_fail_closed_invalid_topologies(bad_notation: str, err_fragment:
 def test_bounty3_charge_conservation_and_amber_bundle_export(tmp_path: Path):
     """Every registered bundle must satisfy |sum(q) - Q| <= 1e-4, export valid .frcmod & SHA-256 manifest, and stay unapproved."""
     listing = list_parameter_bundles()
-    assert listing["bundle_count"] == len(CROSSLINKER_PARAMETER_BUNDLES) == 8
+    assert listing["bundle_count"] == len(CROSSLINKER_PARAMETER_BUNDLES) == 10
+    assert {"RCM_S5_S5", "RCM_R8_S5", "DCA_CYS2", "BTA_CYS2", "HFB_CYS2", "DFB_CYS2", "BETA_BACKBONE", "PEPTOID_BACKBONE", "LACTAM_BRIDGE", "CUAAC_TRIAZOLE"} == set(CROSSLINKER_PARAMETER_BUNDLES)
 
     with pytest.raises(ValueError, match="Unknown parameter bundle"):
         get_parameter_bundle("DOES_NOT_EXIST")

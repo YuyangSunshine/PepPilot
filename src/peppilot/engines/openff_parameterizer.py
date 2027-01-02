@@ -41,7 +41,7 @@ _VALID_EXPORT_FORMATS = frozenset({"openmm_xml", "gromacs"})
 _VALID_INPUT_FORMATS = frozenset({"auto", "smiles", "notation"})
 _SMILES_SYNTAX_CHARS = frozenset("[]=#\\/")
 _PEPTIDE_CROSSLINK_RE = re.compile(
-    r"@(?:TBMB|TATA|DBMB|RCM(?:_[EZ])?|DCA|BTA|HFB|DFB|THIOACETAL|thioether|disulfide|lactam)\(",
+    r"@(?:TBMB|TATA|DBMB|RCM(?:_[EZ])?|STAPLE(?:_[EZ])?|DCA|BTA|HFB|DFB|THIOACETAL|thioether|disulfide|lactam(?:_[NC]|_head|_tail)?|[NC]_lactam|cuaac|triazole|click)\(",
     re.IGNORECASE,
 )
 _BILN_CHAIN_RE = re.compile(

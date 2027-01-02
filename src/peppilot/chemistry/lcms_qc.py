@@ -272,6 +272,8 @@ def _residue_composition(monomer) -> dict[str, int]:
 
 def candidate_library(comp, target: Species) -> list[Species]:
     """Enumerate formula-level alternative analytes, not confirmed structures."""
+    from peppilot.chemistry.notation import PEPTOID_MONOMERS
+
     output = [target]
     connections = comp.chemical_spec.get("connections", [])
     anchors = set()
@@ -311,8 +313,7 @@ def candidate_library(comp, target: Species) -> list[Species]:
             if (
                 following.base_aa != "P"
                 and not following.n_methyl
-                and following.nnaa_code
-                not in {"Sar", "Nphe", "Nleu", "Nlys", "Nglu", "Nspe"}
+                and following.nnaa_code not in PEPTOID_MONOMERS
             ):
                 output.append(
                     shifted(
